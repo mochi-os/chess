@@ -45,7 +45,7 @@ describe('game endpoints', () => {
   // The player's id is their server's, so it is refused or encoded like the
   // game's; the page leaves the avatar out when it is refused.
   it("keeps a player's asset under the game", () => {
-    const USER = '1sfEACmTnQhBVgquGhaCs8Jw4SXKF9XY2apnUwJ63duq2QSxh5'
+    const USER = '1TestEntityAbcdefghijkmnopqrstuvwxyz23456789ABCDEF'
     expect(endpoints.game.asset(GAME, USER, 'avatar')).toBe(
       `/${GAME}/-/user/${USER}/asset/avatar`
     )
