@@ -128,6 +128,14 @@ msgstr "{day}, de {from} à {to}"
 msgid "{from} to {to}"
 msgstr "de {from} à {to}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label} : <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label} : <0>{value}</0>"
+
 #: src/features/chess/components/chat-message-list.tsx
 msgid "{name} declined the draw"
 msgstr "{name} a refusé la nulle"
@@ -2184,7 +2192,7 @@ msgstr "Abandonner la partie ?"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "Redimensionner la barre latérale"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2601,6 +2609,7 @@ msgid "Too many requests"
 msgstr "Trop de requêtes"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "Meilleur"
 

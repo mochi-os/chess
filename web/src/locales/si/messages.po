@@ -128,6 +128,14 @@ msgstr "{day}, {from} සිට {to} දක්වා"
 msgid "{from} to {to}"
 msgstr "{from} සිට {to} දක්වා"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/features/chess/components/chat-message-list.tsx
 msgid "{name} declined the draw"
 msgstr "{name} ජය පරාජයක් නැති බව ප්‍රතික්ෂේප කළේය"
@@ -2184,7 +2192,7 @@ msgstr "ක්‍රීඩාවෙන් ඉල්ලා අස්වන්න�
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "පැති තීරුවේ විශාලත්වය වෙනස් කරන්න"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2601,6 +2609,7 @@ msgid "Too many requests"
 msgstr "ඉල්ලීම් ඕනෑවට වඩා වැඩියි"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "හොඳම"
 
