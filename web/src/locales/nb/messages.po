@@ -2086,7 +2086,7 @@ msgstr "Relevans {relevance}, interesse {weight}"
 
 #: ../../../lib/web/src/lib/part-failure.ts
 msgid "Reload"
-msgstr ""
+msgstr "Last inn på nytt"
 
 #: src/features/chess/index.tsx
 msgid "Rematch"
@@ -2571,7 +2571,7 @@ msgstr "Serveren returnerte en nettside i stedet for data."
 
 #: ../../../lib/web/src/lib/part-failure.ts
 msgid "This app has been updated. Reload to get the new version."
-msgstr ""
+msgstr "Denne appen er oppdatert. Last inn på nytt for å få den nye versjonen."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
