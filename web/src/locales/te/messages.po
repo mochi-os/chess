@@ -398,10 +398,12 @@ msgid "At sea"
 msgstr "సముద్రంలో"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "వ్యాఖ్య ఫైల్‌లను జతచేయండి"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "ప్రత్యుత్తర ఫైల్‌లను జతచేయండి"
 
@@ -1057,6 +1059,10 @@ msgstr "డ్రా అంగీకరించబడింది"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "డ్రా అందించబడింది — {opponentName} కోసం వేచి ఉంది"
 
+#: src/features/chess/stats.tsx
+msgid "Drawn"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
 msgstr "నకలు చేసినది"
@@ -1321,6 +1327,10 @@ msgstr "ఫైళ్లు"
 msgid "Finish moving your account"
 msgstr "మీ ఖాతా తరలింపు పూర్తి చేయండి"
 
+#: src/features/chess/index.tsx
+msgid "First move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
 msgstr "ఫ్లాగ్‌లు"
@@ -1471,6 +1481,10 @@ msgstr "గుర్రం"
 msgid "Large"
 msgstr "పెద్దది"
 
+#: src/features/chess/index.tsx
+msgid "Last move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
 msgstr "లేఅవుట్"
@@ -1538,6 +1552,10 @@ msgstr "విజయవంతంగా లాగ్ అవుట్ అయ్య
 #: ../../../lib/web/src/components/sign-out-dialog.tsx
 msgid "Logging out…"
 msgstr "లాగ్ అవుట్ చేస్తోంది…"
+
+#: src/features/chess/stats.tsx
+msgid "Lost"
+msgstr ""
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1681,6 +1699,10 @@ msgstr "తదుపరి చిత్రం"
 msgid "Next month"
 msgstr "తదుపరి నెల"
 
+#: src/features/chess/index.tsx
+msgid "Next move"
+msgstr ""
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "తదుపరి సంవత్సరం"
@@ -1708,6 +1730,10 @@ msgstr "ప్రదర్శించడానికి మార్పుల�
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "ఇంకా కామెంట్‌లు లేవు"
+
+#: src/features/chess/stats.tsx
+msgid "No completed games"
+msgstr ""
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1878,6 +1904,10 @@ msgstr "వ్యూ చర్యలను ఓపెన్ చేయండి"
 msgid "Open view controls"
 msgstr "వ్యూ కంట్రోల్స్‌ను ఓపెన్ చేయండి"
 
+#: src/features/chess/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Option name"
@@ -1942,6 +1972,10 @@ msgctxt "colour"
 msgid "Pink"
 msgstr "గులాబీ"
 
+#: src/features/chess/stats.tsx
+msgid "Played"
+msgstr ""
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -1977,6 +2011,10 @@ msgstr "మునుపటి చిత్రం"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous month"
 msgstr "మునుపటి నెల"
+
+#: src/features/chess/index.tsx
+msgid "Previous move"
+msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2459,6 +2497,11 @@ msgstr "గేమ్‌ను ప్రారంభించండి"
 msgid "Start the discussion by adding the first comment."
 msgstr "మొదటి వ్యాఖ్యను జోడించడం ద్వారా చర్చను ప్రారంభించండి."
 
+#: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
+msgid "Statistics"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Stop watching"
@@ -2813,6 +2856,10 @@ msgstr "తెలుపు"
 #: src/features/chess/components/chess-piece-icon.tsx
 msgid "White {0}"
 msgstr "తెలుపు {0}"
+
+#: src/features/chess/stats.tsx
+msgid "Won"
+msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

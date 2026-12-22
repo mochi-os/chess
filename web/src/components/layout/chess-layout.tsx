@@ -43,6 +43,7 @@ export function ChessLayout() {
         active: t`Active games`,
         completed: t`Completed`,
         newGame: t`New game`,
+        stats: t`Statistics`,
       }}
       newGameDialog={<NewGame />}
     >

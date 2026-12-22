@@ -398,10 +398,12 @@ msgid "At sea"
 msgstr ""
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr ""
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr ""
 
@@ -1057,6 +1059,10 @@ msgstr ""
 msgid "Draw offered — waiting for {opponentName}"
 msgstr ""
 
+#: src/features/chess/stats.tsx
+msgid "Drawn"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
 msgstr ""
@@ -1321,6 +1327,10 @@ msgstr ""
 msgid "Finish moving your account"
 msgstr ""
 
+#: src/features/chess/index.tsx
+msgid "First move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
 msgstr ""
@@ -1471,6 +1481,10 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
+#: src/features/chess/index.tsx
+msgid "Last move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
 msgstr ""
@@ -1537,6 +1551,10 @@ msgstr ""
 
 #: ../../../lib/web/src/components/sign-out-dialog.tsx
 msgid "Logging out…"
+msgstr ""
+
+#: src/features/chess/stats.tsx
+msgid "Lost"
 msgstr ""
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
@@ -1681,6 +1699,10 @@ msgstr ""
 msgid "Next month"
 msgstr ""
 
+#: src/features/chess/index.tsx
+msgid "Next move"
+msgstr ""
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr ""
@@ -1707,6 +1729,10 @@ msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
+msgstr ""
+
+#: src/features/chess/stats.tsx
+msgid "No completed games"
 msgstr ""
 
 #: src/features/chess/components/new-game.tsx
@@ -1878,6 +1904,10 @@ msgstr ""
 msgid "Open view controls"
 msgstr ""
 
+#: src/features/chess/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Option name"
@@ -1942,6 +1972,10 @@ msgctxt "colour"
 msgid "Pink"
 msgstr ""
 
+#: src/features/chess/stats.tsx
+msgid "Played"
+msgstr ""
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -1976,6 +2010,10 @@ msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous month"
+msgstr ""
+
+#: src/features/chess/index.tsx
+msgid "Previous move"
 msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
@@ -2459,6 +2497,11 @@ msgstr ""
 msgid "Start the discussion by adding the first comment."
 msgstr ""
 
+#: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
+msgid "Statistics"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Stop watching"
@@ -2812,6 +2855,10 @@ msgstr ""
 #: src/features/chess/components/chess-board.tsx
 #: src/features/chess/components/chess-piece-icon.tsx
 msgid "White {0}"
+msgstr ""
+
+#: src/features/chess/stats.tsx
+msgid "Won"
 msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx

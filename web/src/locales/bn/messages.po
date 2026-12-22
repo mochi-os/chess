@@ -398,10 +398,12 @@ msgid "At sea"
 msgstr "সমুদ্রে"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "মন্তব্যের ফাইল সংযুক্ত করুন"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "উত্তরের ফাইল সংযুক্ত করুন"
 
@@ -1057,6 +1059,10 @@ msgstr "ড্র গৃহীত হয়েছে"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "ড্র প্রস্তাব করা হয়েছে — {opponentName}-এর জন্য অপেক্ষা করা হচ্ছে"
 
+#: src/features/chess/stats.tsx
+msgid "Drawn"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
 msgstr "নকল করেছে"
@@ -1321,6 +1327,10 @@ msgstr "ফাইলসমূহ"
 msgid "Finish moving your account"
 msgstr "আপনার অ্যাকাউন্ট স্থানান্তর সম্পন্ন করুন"
 
+#: src/features/chess/index.tsx
+msgid "First move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
 msgstr "ফ্ল্যাগসমূহ"
@@ -1471,6 +1481,10 @@ msgstr "ঘোড়া"
 msgid "Large"
 msgstr "বড়"
 
+#: src/features/chess/index.tsx
+msgid "Last move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
 msgstr "লেআউট"
@@ -1538,6 +1552,10 @@ msgstr "সফলভাবে লগ আউট"
 #: ../../../lib/web/src/components/sign-out-dialog.tsx
 msgid "Logging out…"
 msgstr "লগ আউট হচ্ছে…"
+
+#: src/features/chess/stats.tsx
+msgid "Lost"
+msgstr ""
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1681,6 +1699,10 @@ msgstr "পরবর্তী ছবি"
 msgid "Next month"
 msgstr "পরবর্তী মাস"
 
+#: src/features/chess/index.tsx
+msgid "Next move"
+msgstr ""
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "পরবর্তী বছর"
@@ -1708,6 +1730,10 @@ msgstr "প্রদর্শন করার মতো কোনো পরি�
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "এখনও কোনো মন্তব্য নেই"
+
+#: src/features/chess/stats.tsx
+msgid "No completed games"
+msgstr ""
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1878,6 +1904,10 @@ msgstr "ভিউ অ্যাকশন খুলুন"
 msgid "Open view controls"
 msgstr "ভিউ কন্ট্রোল খুলুন"
 
+#: src/features/chess/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Option name"
@@ -1942,6 +1972,10 @@ msgctxt "colour"
 msgid "Pink"
 msgstr "গোলাপি"
 
+#: src/features/chess/stats.tsx
+msgid "Played"
+msgstr ""
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -1977,6 +2011,10 @@ msgstr "পূর্ববর্তী ছবি"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous month"
 msgstr "পূর্ববর্তী মাস"
+
+#: src/features/chess/index.tsx
+msgid "Previous move"
+msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2459,6 +2497,11 @@ msgstr "গেম শুরু করুন"
 msgid "Start the discussion by adding the first comment."
 msgstr "প্রথম মন্তব্য যোগ করে আলোচনা শুরু করুন।"
 
+#: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
+msgid "Statistics"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Stop watching"
@@ -2813,6 +2856,10 @@ msgstr "সাদা"
 #: src/features/chess/components/chess-piece-icon.tsx
 msgid "White {0}"
 msgstr "সাদা {0}"
+
+#: src/features/chess/stats.tsx
+msgid "Won"
+msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

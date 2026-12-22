@@ -21,7 +21,9 @@ import {
   GameResignDialog,
   GameDeleteDialog,
   GamePlaceholderPage,
+  GameReplayControls,
   useGameChatMessages,
+  useGameReplay,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -41,6 +43,7 @@ import {
 } from 'lucide-react'
 import endpoints from '@/api/endpoints'
 import { lastMove as lastMoveOf, resume } from '@/lib/pgn'
+import { replayPositions } from '@/lib/replay'
 import { useSidebarContext } from '@/context/sidebar-context'
 import { setLastGame } from '@/hooks/useGameStorage'
 import { useGameWebsocket } from '@/hooks/useGameWebsocket'
@@ -135,6 +138,18 @@ export function ChessGame() {
     () => (game?.fen ? lastMoveOf(game.fen, game.pgn) : null),
     [game?.fen, game?.pgn]
   )
+
+  // Only an ended game steps back: on a live one an earlier position would
+  // look playable and is not.
+  const positions = useMemo(
+    () =>
+      game?.fen && game.status !== 'active'
+        ? replayPositions(game.fen, game.pgn)
+        : [],
+    [game?.fen, game?.pgn, game?.status]
+  )
+  const replay = useGameReplay(positions.length)
+  const shown = replay.atEnd ? null : positions[replay.index]
 
   const myColor =
     game && myIdentity ? (game.white === myIdentity ? 'w' : 'b') : 'w'
@@ -520,13 +535,13 @@ export function ChessGame() {
                 >
                   {chess ? (
                     <ChessBoard
-                      fen={game.fen}
-                      pgn={game.pgn}
+                      fen={shown?.fen ?? game.fen}
+                      pgn={shown?.pgn ?? game.pgn}
                       myColor={myColor}
                       isMyTurn={isMyTurn}
                       gameStatus={game.status}
                       onMove={handleMove}
-                      lastMove={lastMove}
+                      lastMove={shown ? shown.lastMove : lastMove}
                     />
                   ) : (
                     // The stored FEN would not load (see the chess useMemo).
@@ -536,6 +551,16 @@ export function ChessGame() {
                     <GeneralError minimal />
                   )}
                 </div>
+                <GameReplayControls
+                  className='mt-2 shrink-0'
+                  replay={replay}
+                  labels={{
+                    first: t`First move`,
+                    back: t`Previous move`,
+                    forward: t`Next move`,
+                    last: t`Last move`,
+                  }}
+                />
               </>
             ) : null}
           </div>
