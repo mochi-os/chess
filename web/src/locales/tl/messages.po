@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Salungatan sa data"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Petsa"
 
@@ -2225,6 +2226,10 @@ msgstr "Sumuko sa laro?"
 msgid "Resize sidebar"
 msgstr "Baguhin ang laki ng sidebar"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Subukang muli"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Simulan ang diskusyon sa pamamagitan ng pagdagdag ng unang komento."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

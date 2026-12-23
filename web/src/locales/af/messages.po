@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Datakonflik"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Datum"
 
@@ -2225,6 +2226,10 @@ msgstr "Bedank spel?"
 msgid "Resize sidebar"
 msgstr "Verander sybalk se grootte"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Probeer weer"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Begin die bespreking deur die eerste kommentaar by te voeg."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

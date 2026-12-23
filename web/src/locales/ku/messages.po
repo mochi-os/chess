@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Nakokiya daneyan"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Dîrok"
 
@@ -2225,6 +2226,10 @@ msgstr "Dest ji lîstikê berde?"
 msgid "Resize sidebar"
 msgstr "Mezinahiya panela kêlekê biguherîne"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Dîsa biceribîne"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Bi zêdekirina şîroveya yekem nîqaşê dest pê bike."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

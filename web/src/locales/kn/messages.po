@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "ಡೇಟಾ ಸಂಘರ್ಷ"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "ದಿನಾಂಕ"
 
@@ -2225,6 +2226,10 @@ msgstr "ಆಟಕ್ಕೆ ರಾಜೀನಾಮೆ ನೀಡಬೇಕೆ?"
 msgid "Resize sidebar"
 msgstr "ಸೈಡ್‌ಬಾರ್ ಗಾತ್ರ ಬದಲಾಯಿಸಿ"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "ಮೊದಲ ಕಾಮೆಂಟ್ ಸೇರಿಸುವ ಮೂಲಕ ಚರ್ಚೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

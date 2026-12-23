@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Kunflitt fid-dejta"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Data"
 
@@ -2225,6 +2226,10 @@ msgstr "Tirriżenja l-logħba?"
 msgid "Resize sidebar"
 msgstr "Ibdel id-daqs tal-barra tal-ġenb"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Erġa' pprova"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Ibda d-diskussjoni billi żżid l-ewwel kumment."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

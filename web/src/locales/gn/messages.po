@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Mba'ekuaarã joavy"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Ára"
 
@@ -2225,6 +2226,10 @@ msgstr "¿Eñeme'ẽta?"
 msgid "Resize sidebar"
 msgstr "Emoambue yke panel tuichakue"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Eha'ã jey"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Eñepyrũ ñomongeta rembojuaju comentario peteĩha."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

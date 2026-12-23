@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Maʼlumotlar ziddiyati"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Sana"
 
@@ -2225,6 +2226,10 @@ msgstr "Oʻyindan voz kechilsinmi?"
 msgid "Resize sidebar"
 msgstr "Yon panel oʻlchamini oʻzgartirish"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Qayta urinish"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Birinchi izohni qoʻshib muhokamani boshlang."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "డేటా వైరుధ్యం"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "తేదీ"
 
@@ -2225,6 +2226,10 @@ msgstr "గేమ్‌ను రిజైన్ చేయాలా?"
 msgid "Resize sidebar"
 msgstr "సైడ్‌బార్ పరిమాణాన్ని మార్చండి"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "మళ్లీ ప్రయత్నించండి"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "మొదటి వ్యాఖ్యను జోడించడం ద్వారా చర్చను ప్రారంభించండి."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

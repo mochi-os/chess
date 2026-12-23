@@ -6,7 +6,7 @@ import { useCallback, useMemo } from 'react'
 import { Outlet } from '@tanstack/react-router'
 import { useLingui } from '@lingui/react/macro'
 import { GameRouteLayout, useAuthStore } from '@mochi/web'
-import { getOpponentName, type Game } from '@/api/games'
+import { getOpponentName, isMyTurn, type Game } from '@/api/games'
 import { useGamesQuery } from '@/hooks/useGames'
 import { NewGame } from '@/features/chess/components/new-game'
 
@@ -33,12 +33,19 @@ export function ChessLayout() {
     [myIdentity]
   )
 
+  const badge = useCallback(
+    (game: Game) =>
+      myIdentity && isMyTurn(game, myIdentity) ? '!' : undefined,
+    [myIdentity]
+  )
+
   return (
     <GameRouteLayout
       games={games}
       appName='chess'
       gameTitle={gameTitle}
       opponentId={opponentId}
+      badge={badge}
       labels={{
         active: t`Active games`,
         completed: t`Completed`,

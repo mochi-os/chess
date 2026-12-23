@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Coinbhleacht sonraí"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Dáta"
 
@@ -2225,6 +2226,10 @@ msgstr "Éirigh as an gcluiche?"
 msgid "Resize sidebar"
 msgstr "Athraigh méid an bharra taoibh"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Bain triail eile as"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Tosaigh an plé tríd an gcéad nóta tráchta a chur leis."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

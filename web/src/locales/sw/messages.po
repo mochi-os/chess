@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Mgongano wa data"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Tarehe"
 
@@ -2225,6 +2226,10 @@ msgstr "Jiuzulu mchezo?"
 msgid "Resize sidebar"
 msgstr "Badilisha ukubwa wa upau wa kando"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Jaribu tena"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Anza majadiliano kwa kuongeza maoni ya kwanza."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

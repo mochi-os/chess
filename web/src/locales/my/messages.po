@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "ဒေတာ ကွဲလွဲမှု"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "ရက်စွဲ"
 
@@ -2225,6 +2226,10 @@ msgstr "ဂိမ်း ရှုံးကြောင်းပြောမလ�
 msgid "Resize sidebar"
 msgstr "ဘေးဘားအရွယ်အစား ပြောင်းရန်"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "ထပ်စမ်းကြည့်ပါ"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "ပထမမှတ်ချက် ထည့်၍ ဆွေးနွေးချက် စတင်ပါ။"
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "දත්ත ගැටුමක්"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "දිනය"
 
@@ -2225,6 +2226,10 @@ msgstr "ක්‍රීඩාවෙන් ඉල්ලා අස්වන්න�
 msgid "Resize sidebar"
 msgstr "පැති තීරුවේ විශාලත්වය වෙනස් කරන්න"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "නැවත උත්සාහ කරන්න"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "පළමු අදහස එක් කිරීමෙන් සාකච්ඡාව ආරම්භ කරන්න."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

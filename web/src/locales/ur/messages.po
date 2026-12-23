@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "ڈیٹا کا تصادم"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "تاریخ"
 
@@ -2225,6 +2226,10 @@ msgstr "گیم میں ہار مانیں؟"
 msgid "Resize sidebar"
 msgstr "سائڈبار کا سائز تبدیل کریں"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "دوبارہ کوشش کریں"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "پہلا تبصرہ شامل کر کے بحث شروع کریں۔"
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

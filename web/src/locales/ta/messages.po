@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "தரவு முரண்பாடு"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "தேதி"
 
@@ -2225,6 +2226,10 @@ msgstr "விளையாட்டிலிருந்து விலகவ�
 msgid "Resize sidebar"
 msgstr "பக்கப்பட்டியின் அளவை மாற்று"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "மீண்டும் முயற்சிக்கவும்"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "முதல் கருத்தை சேர்த்து விவாதத்தை தொடங்குங்கள்."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

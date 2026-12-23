@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Data conflict"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Date"
 
@@ -2225,6 +2226,10 @@ msgstr "Resign game?"
 msgid "Resize sidebar"
 msgstr "Resize sidebar"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr "Result"
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Retry"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Start the discussion by adding the first comment."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr "Statistics"

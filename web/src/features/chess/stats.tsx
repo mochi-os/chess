@@ -3,6 +3,7 @@
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { useMemo } from 'react'
+import { useSearch } from '@tanstack/react-router'
 import { useLingui } from '@lingui/react/macro'
 import { GameStatsPage, summariseGames, useAuthStore } from '@mochi/web'
 import type { Game } from '@/api/games'
@@ -12,6 +13,7 @@ export function ChessStats() {
   const { t } = useLingui()
   const gamesQuery = useGamesQuery()
   const { identity: me } = useAuthStore()
+  const { opponent } = useSearch({ from: '/_authenticated/stats' })
 
   const stats = useMemo(() => {
     const games: Game[] = gamesQuery.data?.games ?? []
@@ -38,6 +40,7 @@ export function ChessStats() {
     <GameStatsPage
       title={t`Statistics`}
       stats={stats}
+      opponentId={opponent}
       isLoading={gamesQuery.isLoading || !me}
       error={gamesQuery.error}
       onRetry={gamesQuery.refetch}
@@ -47,6 +50,9 @@ export function ChessStats() {
         lost: t`Lost`,
         drawn: t`Drawn`,
         opponent: t`Opponent`,
+        date: t`Date`,
+        result: t`Result`,
+        back: t`Statistics`,
         empty: t`No completed games`,
       }}
     />

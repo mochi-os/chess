@@ -886,6 +886,7 @@ msgid "Data conflict"
 msgstr "Διένεξη δεδομένων"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Ημερομηνία"
 
@@ -2225,6 +2226,10 @@ msgstr "Παραίτηση από το παιχνίδι;"
 msgid "Resize sidebar"
 msgstr "Αλλαγή μεγέθους πλευρικής μπάρας"
 
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
+
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
 msgstr "Δοκιμή ξανά"
@@ -2491,6 +2496,7 @@ msgid "Start the discussion by adding the first comment."
 msgstr "Ξεκινήστε τη συζήτηση προσθέτοντας το πρώτο σχόλιο."
 
 #: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
 msgstr ""

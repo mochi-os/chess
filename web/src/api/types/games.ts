@@ -25,6 +25,13 @@ export function getOpponentName(game: Game, myIdentity: string): string {
   return game.identity === myIdentity ? game.opponent_name : game.identity_name
 }
 
+/** Whose move it is, from the position the list row already carries. */
+export function isMyTurn(game: Game, myIdentity: string): boolean {
+  if (game.status !== 'active') return false
+  const mine = game.white === myIdentity ? 'w' : 'b'
+  return game.fen.split(' ')[1] === mine
+}
+
 type MessageType = 'message' | 'move' | 'system'
 
 export interface GameMessage {
