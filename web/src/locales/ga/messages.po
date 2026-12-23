@@ -53,6 +53,11 @@ msgstr "[gan socrú]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# chomhad athraithe} two {# chomhad athraithe} few {# chomhad athraithe} many {# gcomhad athraithe} other {# comhad athraithe}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/chess/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -76,10 +81,6 @@ msgstr "{0, plural, one {+# neadaithe} two {+# neadaithe} few {+# neadaithe} man
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{colorName} captured {0}"
 msgstr "Ghabh {colorName} {0}"
-
-#: src/features/chess/components/captured-pieces-strip.tsx
-msgid "{colorName} has not captured any pieces"
-msgstr "Níor ghabh {colorName} aon phíosaí"
 
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{count, plural, one {# bishop} other {# bishops}}"
@@ -164,14 +165,6 @@ msgstr "Seal {opponentName}"
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
 msgstr "{sentLabel} as {totalLabel}"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} played <0>{san}</0>"
-msgstr "Sheinn {subject} <0>{san}</0>"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} took <0>{san}</0>"
-msgstr "Thóg {subject} <0>{san}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1056,8 +1049,8 @@ msgid "Draw agreed"
 msgstr "Aontaíodh ar chomhscór"
 
 #: src/features/chess/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Comhionannas tairgthe — ag fanacht le {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/chess/stats.tsx
 msgid "Drawn"
@@ -2628,6 +2621,10 @@ msgstr "Scriosfaidh sé seo an cluiche agus a chomhrá go buan. Ní féidir é s
 msgid "Thursday"
 msgstr "Déardaoin"
 
+#: src/features/chess/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Go dtí"
@@ -2869,7 +2866,7 @@ msgstr "Bliain"
 msgid "Yes"
 msgstr "Tá"
 
-#: src/features/chess/components/chat-message-list.tsx
+#: src/features/chess/index.tsx
 msgid "You"
 msgstr "Tusa"
 

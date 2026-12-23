@@ -53,6 +53,11 @@ msgstr "[չի սահմանվել]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# ֆայլ փոխվել է} other {# ֆայլ փոխվել է}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/chess/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -76,10 +81,6 @@ msgstr "{0, plural, one {+# ներդրված} other {+# ներդրված}}"
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{colorName} captured {0}"
 msgstr "{colorName}-ը գրավեց {0}-ը"
-
-#: src/features/chess/components/captured-pieces-strip.tsx
-msgid "{colorName} has not captured any pieces"
-msgstr "{colorName}-ը չի գրավել որևէ խաղաքար"
 
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{count, plural, one {# bishop} other {# bishops}}"
@@ -164,14 +165,6 @@ msgstr "{opponentName}-ի հերթն է"
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
 msgstr "{sentLabel}՝ {totalLabel}-ից"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} played <0>{san}</0>"
-msgstr "{subject}-ը խաղաց <0>{san}</0>"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} took <0>{san}</0>"
-msgstr "{subject}-ը վերցրեց <0>{san}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1056,8 +1049,8 @@ msgid "Draw agreed"
 msgstr "Համաձայնված ոչ-ոքի"
 
 #: src/features/chess/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Ոչ-ոքի առաջարկվեց — սպասում ենք {opponentName}-ին"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/chess/stats.tsx
 msgid "Drawn"
@@ -2628,6 +2621,10 @@ msgstr "Սա ընդմիշտ կջնջի խաղը և դրա չաթը։ Այս գո
 msgid "Thursday"
 msgstr "Հինգշաբթի"
 
+#: src/features/chess/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Ուր"
@@ -2869,7 +2866,7 @@ msgstr "Տարի"
 msgid "Yes"
 msgstr "Այո"
 
-#: src/features/chess/components/chat-message-list.tsx
+#: src/features/chess/index.tsx
 msgid "You"
 msgstr "Դուք"
 

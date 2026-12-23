@@ -53,6 +53,11 @@ msgstr "[설정 안 됨]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {#개 파일 변경됨} other {#개 파일 변경됨}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/chess/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -76,10 +81,6 @@ msgstr "{0, plural, other {+# 중첩}}"
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{colorName} captured {0}"
 msgstr "{colorName}이(가) {0}을(를) 잡았습니다"
-
-#: src/features/chess/components/captured-pieces-strip.tsx
-msgid "{colorName} has not captured any pieces"
-msgstr "{colorName}이(가) 아직 기물을 잡지 않았습니다"
 
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{count, plural, one {# bishop} other {# bishops}}"
@@ -164,14 +165,6 @@ msgstr "{opponentName}의 차례입니다"
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
 msgstr "{totalLabel} 중 {sentLabel}"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} played <0>{san}</0>"
-msgstr "{subject}이(가) <0>{san}</0>을(를) 두었습니다"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} took <0>{san}</0>"
-msgstr "{subject}이(가) <0>{san}</0>(으)로 잡았습니다"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1056,8 +1049,8 @@ msgid "Draw agreed"
 msgstr "무승부 합의됨"
 
 #: src/features/chess/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "무승부 제안됨 — {opponentName}의 응답을 기다리는 중"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/chess/stats.tsx
 msgid "Drawn"
@@ -2628,6 +2621,10 @@ msgstr "이 작업은 게임과 채팅을 영구적으로 삭제합니다. 이 �
 msgid "Thursday"
 msgstr "목요일"
 
+#: src/features/chess/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "도착지"
@@ -2869,7 +2866,7 @@ msgstr "연도"
 msgid "Yes"
 msgstr "예"
 
-#: src/features/chess/components/chat-message-list.tsx
+#: src/features/chess/index.tsx
 msgid "You"
 msgstr "본인"
 

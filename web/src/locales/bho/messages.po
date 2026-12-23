@@ -53,6 +53,11 @@ msgstr "[सेट नइखे]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# फाइल बदलल} other {# फाइल बदलल}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/chess/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -76,10 +81,6 @@ msgstr "{0, plural, one {+# नेस्टेड} other {+# नेस्टे�
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{colorName} captured {0}"
 msgstr "{colorName} {0} पर कब्जा कइले"
-
-#: src/features/chess/components/captured-pieces-strip.tsx
-msgid "{colorName} has not captured any pieces"
-msgstr "{colorName} कवनो मोहरा पर कब्जा नइखे कइले"
 
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{count, plural, one {# bishop} other {# bishops}}"
@@ -164,14 +165,6 @@ msgstr "{opponentName} के चाल"
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
 msgstr "{totalLabel} में से {sentLabel}"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} played <0>{san}</0>"
-msgstr "{subject} <0>{san}</0> खेलल"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} took <0>{san}</0>"
-msgstr "{subject} <0>{san}</0> लिहल"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1056,8 +1049,8 @@ msgid "Draw agreed"
 msgstr "ड्रॉ पर सहमति"
 
 #: src/features/chess/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "ड्रॉ के प्रस्ताव दिहल गइल — {opponentName} के इंतजार बा"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/chess/stats.tsx
 msgid "Drawn"
@@ -2628,6 +2621,10 @@ msgstr "ई खेल आ ओकर चैट के स्थायी रू�
 msgid "Thursday"
 msgstr "बृहस्पतिवार"
 
+#: src/features/chess/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "ले"
@@ -2869,7 +2866,7 @@ msgstr "साल"
 msgid "Yes"
 msgstr "हाँ"
 
-#: src/features/chess/components/chat-message-list.tsx
+#: src/features/chess/index.tsx
 msgid "You"
 msgstr "आप"
 

@@ -53,6 +53,11 @@ msgstr ""
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr ""
 
+#. placeholder {0}: moveList.length
+#: src/features/chess/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -75,10 +80,6 @@ msgstr ""
 #. placeholder {0}: pieces .map(({ type, count }) => getPieceLabel(type, count)) .join(', ')
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{colorName} captured {0}"
-msgstr ""
-
-#: src/features/chess/components/captured-pieces-strip.tsx
-msgid "{colorName} has not captured any pieces"
 msgstr ""
 
 #: src/features/chess/components/captured-pieces-strip.tsx
@@ -164,14 +165,6 @@ msgstr ""
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
 msgstr "{sentLabel} of {totalLabel}"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} played <0>{san}</0>"
-msgstr ""
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} took <0>{san}</0>"
-msgstr ""
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1056,7 +1049,7 @@ msgid "Draw agreed"
 msgstr ""
 
 #: src/features/chess/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
+msgid "Draw offered"
 msgstr ""
 
 #: src/features/chess/stats.tsx
@@ -2628,6 +2621,10 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
+#: src/features/chess/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr ""
@@ -2869,7 +2866,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: src/features/chess/components/chat-message-list.tsx
+#: src/features/chess/index.tsx
 msgid "You"
 msgstr ""
 
