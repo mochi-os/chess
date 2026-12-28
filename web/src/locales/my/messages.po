@@ -622,6 +622,7 @@ msgstr "ရှက်မိတ် — {opponentName} နိုင်သည်"
 msgid "Checkmate — you win!"
 msgstr "ရှက်မိတ် — သင်နိုင်သည်!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

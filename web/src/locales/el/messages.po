@@ -622,6 +622,7 @@ msgstr "Ματ — κερδίζει ο {opponentName}"
 msgid "Checkmate — you win!"
 msgstr "Ματ — κέρδισες!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

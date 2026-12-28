@@ -232,19 +232,23 @@ export function ChessBoard({
           gridTemplateColumns: 'repeat(8, 1fr)',
           gridTemplateRows: 'repeat(8, 1fr)',
         }}
-        tabIndex={0}
-        role='application'
+        // Once the game has ended the arrow keys step through the replay, so
+        // the board takes neither focus nor keys.
+        tabIndex={isActive ? 0 : undefined}
+        role={isActive ? 'application' : 'group'}
         aria-label={
-          isActive && isMyTurn
-            ? t`Chess board. Your turn. Use arrow keys to navigate, Enter or Space to select.`
-            : t`Chess board. Use arrow keys to navigate, Enter or Space to select.`
+          !isActive
+            ? t`Chess`
+            : isMyTurn
+              ? t`Chess board. Your turn. Use arrow keys to navigate, Enter or Space to select.`
+              : t`Chess board. Use arrow keys to navigate, Enter or Space to select.`
         }
         onFocus={() => {
           setIsBoardFocused(true)
           if (!keyboardPos) setKeyboardPos(myColor === 'w' ? [6, 4] : [6, 3])
         }}
         onBlur={() => setIsBoardFocused(false)}
-        onKeyDown={handleKeyDown}
+        onKeyDown={isActive ? handleKeyDown : undefined}
       >
         {ranks.map((rank, ri) =>
           files.map((file, fi) => {
@@ -260,6 +264,7 @@ export function ChessBoard({
             const canDrag =
               isActive && isMyTurn && hasPiece && piece.color === myColor
             const isKeyboardFocus =
+              isActive &&
               isBoardFocused &&
               keyboardPos !== null &&
               keyboardPos[0] === ri &&

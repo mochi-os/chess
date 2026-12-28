@@ -622,6 +622,7 @@ msgstr "Ìdẹ́kùn pípé — {opponentName} ṣẹ́gun"
 msgid "Checkmate — you win!"
 msgstr "Ìdẹ́kùn pípé — o ṣẹ́gun!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

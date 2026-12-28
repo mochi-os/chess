@@ -622,6 +622,7 @@ msgstr "Jaque mate — gana {opponentName}"
 msgid "Checkmate — you win!"
 msgstr "Jaque mate — ¡ganaste!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

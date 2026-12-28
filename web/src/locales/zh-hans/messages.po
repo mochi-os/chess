@@ -622,6 +622,7 @@ msgstr "将死 — {opponentName} 获胜"
 msgid "Checkmate — you win!"
 msgstr "将死 — 你赢了！"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

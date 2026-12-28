@@ -622,6 +622,7 @@ msgstr "ኪሽ ማት — {opponentName} አሸነፈ"
 msgid "Checkmate — you win!"
 msgstr "ኪሽ ማት — አሸነፉ!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

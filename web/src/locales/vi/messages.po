@@ -622,6 +622,7 @@ msgstr "Chiếu hết — {opponentName} thắng"
 msgid "Checkmate — you win!"
 msgstr "Chiếu hết — bạn thắng!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

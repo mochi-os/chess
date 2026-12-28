@@ -622,6 +622,7 @@ msgstr "ຮຸກຈົນ — {opponentName} ຊະນະ"
 msgid "Checkmate — you win!"
 msgstr "ຮຸກຈົນ — ເຈົ້າຊະນະ!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

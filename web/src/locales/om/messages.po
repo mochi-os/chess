@@ -622,6 +622,7 @@ msgstr "Cheekmeet — {opponentName} mo'ate"
 msgid "Checkmate — you win!"
 msgstr "Cheekmeet — ati mo'atte!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

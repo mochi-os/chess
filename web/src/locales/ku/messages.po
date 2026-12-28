@@ -622,6 +622,7 @@ msgstr "Kiş û mat — {opponentName} bir"
 msgid "Checkmate — you win!"
 msgstr "Kiş û mat — te bir!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

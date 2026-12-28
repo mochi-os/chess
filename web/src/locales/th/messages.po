@@ -622,6 +622,7 @@ msgstr "รุกจน — {opponentName} ชนะ"
 msgid "Checkmate — you win!"
 msgstr "รุกจน — คุณชนะ!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

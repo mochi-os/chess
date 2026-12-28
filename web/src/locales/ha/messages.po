@@ -622,6 +622,7 @@ msgstr "Sha-mat — {opponentName} ya yi nasara"
 msgid "Checkmate — you win!"
 msgstr "Sha-mat — ka yi nasara!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

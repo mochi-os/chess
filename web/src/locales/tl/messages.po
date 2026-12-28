@@ -622,6 +622,7 @@ msgstr "Checkmate — panalo si {opponentName}"
 msgid "Checkmate — you win!"
 msgstr "Checkmate — panalo ka!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

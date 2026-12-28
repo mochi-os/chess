@@ -622,6 +622,7 @@ msgstr "Isishwa esigqibeleleyo — kuphumelele u-{opponentName}"
 msgid "Checkmate — you win!"
 msgstr "Isishwa esigqibeleleyo — uphumelele!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

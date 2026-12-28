@@ -622,6 +622,7 @@ msgstr "Shahmati — {opponentName} ameshinda"
 msgid "Checkmate — you win!"
 msgstr "Shahmati — umeshinda!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

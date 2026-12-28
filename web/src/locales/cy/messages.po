@@ -622,6 +622,7 @@ msgstr "Siec mat — {opponentName} sy'n ennill"
 msgid "Checkmate — you win!"
 msgstr "Siec mat — rydych chi'n ennill!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

@@ -622,6 +622,7 @@ msgstr "Ukushaya okuphelele — kuwina u-{opponentName}"
 msgid "Checkmate — you win!"
 msgstr "Ukushaya okuphelele — uwinile!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

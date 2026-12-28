@@ -622,6 +622,7 @@ msgstr "Sekakmat — {opponentName} meunang"
 msgid "Checkmate — you win!"
 msgstr "Sekakmat — anjeun meunang!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

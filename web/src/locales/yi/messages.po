@@ -622,6 +622,7 @@ msgstr "שאך־מאט — {opponentName} געווינט"
 msgid "Checkmate — you win!"
 msgstr "שאך־מאט — דו האסט געוואונען!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

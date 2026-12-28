@@ -622,6 +622,7 @@ msgstr "Tul-chunnart — buannaichidh {opponentName}"
 msgid "Checkmate — you win!"
 msgstr "Tul-chunnart — bhuannaich thu!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx

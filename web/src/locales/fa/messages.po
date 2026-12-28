@@ -622,6 +622,7 @@ msgstr "کیش و مات — {opponentName} برد"
 msgid "Checkmate — you win!"
 msgstr "کیش و مات — شما بردید!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
