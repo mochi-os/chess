@@ -16,6 +16,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  GameBoardArea,
   GameBoardFrame,
   GameMoveList,
   GamePlayerBar,
@@ -34,6 +35,7 @@ import {
   useLoadAllPages,
   useNow,
   formatTimeUsed,
+  endedBetweenMoves,
   timeUsed,
   getAppPath,
   openGame,
@@ -51,6 +53,7 @@ import {
 } from 'lucide-react'
 import endpoints from '@/api/endpoints'
 import { lastMove as lastMoveOf, resume } from '@/lib/pgn'
+import { gameRecord } from '@/lib/record'
 import { replayPositions } from '@/lib/replay'
 import { useSidebarContext } from '@/context/sidebar-context'
 import { setLastGame } from '@/hooks/useGameStorage'
@@ -145,21 +148,47 @@ export function ChessGame() {
     }
   }, [game?.fen])
 
+  // Messages, by the game the address names: they need nothing from the list
+  // or the detail, and the server refuses a game the caller cannot see.
+  const messagesQuery = useInfiniteMessagesQuery(selectedGameId, {
+    enabled: !gameDetailError,
+  })
+  const chatMessages = useGameChatMessages(messagesQuery.data?.pages)
+
+  // The clocks and the record need every page of the activity.
+  const activityComplete = useLoadAllPages(messagesQuery, Boolean(game))
+
+  // Every move, live games included, for the move list, and the record the
+  // rest of the view reads. The replay below is only built once the game has
+  // ended.
+  const record = useMemo(
+    () =>
+      gameRecord(
+        game?.fen ?? '',
+        game?.pgn ?? '',
+        activityComplete
+          ? chatMessages.filter((m) => m.type === 'move').map((m) => m.body)
+          : []
+      ),
+    [game?.fen, game?.pgn, activityComplete, chatMessages]
+  )
+  const moveList = record.moves
+
   // From the record, so it marks the opponent's move as well as ours and
   // follows the game that is open.
   const lastMove = useMemo(
-    () => (game?.fen ? lastMoveOf(game.fen, game.pgn) : null),
-    [game?.fen, game?.pgn]
+    () => (game?.fen ? lastMoveOf(game.fen, record.pgn) : null),
+    [game?.fen, record.pgn]
   )
 
   // Only an ended game steps back: on a live one an earlier position would
   // look playable and is not.
   const positions = useMemo(
     () =>
-      game?.fen && game.status !== 'active'
-        ? replayPositions(game.fen, game.pgn)
+      game?.fen && game.status !== 'active' && record.replayable
+        ? replayPositions(game.fen, record.pgn)
         : [],
-    [game?.fen, game?.pgn, game?.status]
+    [game?.fen, game?.status, record]
   )
   const replay = useGameReplay(positions.length)
   const shown = replay.atEnd ? null : positions[replay.index]
@@ -169,27 +198,9 @@ export function ChessGame() {
   const isMyTurn = chess ? chess.turn() === myColor : false
   const isCheck = chess ? chess.isCheck() : false
 
-  // Messages, by the game the address names: they need nothing from the list
-  // or the detail, and the server refuses a game the caller cannot see.
-  const messagesQuery = useInfiniteMessagesQuery(selectedGameId, {
-    enabled: !gameDetailError,
-  })
-  const chatMessages = useGameChatMessages(messagesQuery.data?.pages)
-
-  // Every move in the record, live games included, for the move list. The
-  // replay above is only built once the game has ended.
-  const moveList = useMemo(() => {
-    if (!game?.fen) return []
-    try {
-      return resume(game.fen, game.pgn).history()
-    } catch {
-      return []
-    }
-  }, [game?.fen, game?.pgn])
-
   // The position on the board, which during a replay is an earlier one.
   const shownFen = shown?.fen ?? game?.fen ?? ''
-  const shownPgn = shown?.pgn ?? game?.pgn ?? ''
+  const shownPgn = shown?.pgn ?? record.pgn
   const captured = useMemo(
     () => (shownFen ? getCapturedPiecesSummary(shownFen, shownPgn) : null),
     [shownFen, shownPgn]
@@ -207,23 +218,23 @@ export function ChessGame() {
       : game.identity
     : ''
   const live = game?.status === 'active'
-  const timesComplete = useLoadAllPages(messagesQuery, Boolean(game))
   const now = useNow(live)
   const used = useMemo(() => {
-    if (!game || !timesComplete) return null
+    if (!game || !activityComplete) return null
     const stamps = chatMessages
       .filter((m) => m.type === 'move')
       .map((m) => ({ member: m.member, created: m.created }))
+    const until = live ? now : endedBetweenMoves(game, chatMessages)
     return timeUsed(
       stamps,
       game.created,
-      live && chess
-        ? { toMove: chess.turn() === myColor ? myIdentity : opponentId, now }
+      until !== null && chess
+        ? { toMove: chess.turn() === myColor ? myIdentity : opponentId, until }
         : undefined
     )
   }, [
     game,
-    timesComplete,
+    activityComplete,
     chatMessages,
     live,
     chess,
@@ -672,8 +683,20 @@ export function ChessGame() {
     <>
       <div className='flex h-full flex-col overflow-hidden'>
         <Main className='flex min-h-0 flex-1 overflow-hidden'>
-          {/* Left: Board */}
-          <div className='flex min-h-0 flex-1 flex-col px-2 pb-2 sm:px-4'>
+          {/* Left: Board. Narrow views have no side column: the state of
+              play, the actions and the replay bar sit with the board. */}
+          <GameBoardArea
+            banner={gameDetailError ? undefined : statusPanel.banner}
+            panel={
+              game && !isLoadingDetail && !gameDetailError ? (
+                <GameStatusPanel
+                  className='px-0 pb-0'
+                  {...statusPanel}
+                  banner={undefined}
+                />
+              ) : undefined
+            }
+          >
             {isLoadingDetail ? (
               <Skeleton className='mx-auto aspect-square w-full max-w-[560px]' />
             ) : gameDetailError ? (
@@ -683,47 +706,32 @@ export function ChessGame() {
                 mode='inline'
                 reset={refetchGameDetail}
               />
+            ) : game && chess ? (
+              <GameBoardFrame
+                top={topRow}
+                board={
+                  <ChessBoard
+                    fen={shownFen}
+                    myColor={myColor}
+                    isMyTurn={isMyTurn}
+                    gameStatus={game.status}
+                    onMove={handleMove}
+                    lastMove={shown ? shown.lastMove : lastMove}
+                  />
+                }
+                bottom={bottomRow}
+              />
             ) : game ? (
+              // The stored FEN would not load (see the chess useMemo). The
+              // board is unrenderable but the rest of the view - chat, resign,
+              // delete - stays functional, so the game can still be ended and
+              // removed.
               <>
-                <div
-                  className='min-h-0 flex-1 pt-3'
-                  style={{ containerType: 'size' }}
-                >
-                  {chess ? (
-                    <GameBoardFrame
-                      top={topRow}
-                      board={
-                        <ChessBoard
-                          fen={shownFen}
-                          myColor={myColor}
-                          isMyTurn={isMyTurn}
-                          gameStatus={game.status}
-                          onMove={handleMove}
-                          lastMove={shown ? shown.lastMove : lastMove}
-                        />
-                      }
-                      bottom={bottomRow}
-                    />
-                  ) : (
-                    // The stored FEN would not load (see the chess useMemo).
-                    // The board is unrenderable but the rest of the view -
-                    // chat, resign, delete - stays functional, so the game
-                    // can still be ended and removed.
-                    <>
-                      {topRow}
-                      <GeneralError minimal />
-                    </>
-                  )}
-                </div>
-                {/* Narrow views have no side column: the state of play, the
-                    actions and the replay bar sit under the board. */}
-                <GameStatusPanel
-                  className='shrink-0 px-0 pb-0 lg:hidden'
-                  {...statusPanel}
-                />
+                {topRow}
+                <GeneralError minimal />
               </>
             ) : null}
-          </div>
+          </GameBoardArea>
 
           {/* Right: Chat sidebar, plus the mobile sheet through its portal */}
           <GameChatPanels
