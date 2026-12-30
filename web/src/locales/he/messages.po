@@ -56,7 +56,7 @@ msgstr "{0, plural, one {קובץ אחד השתנה} two {# קבצים השתנ�
 #. placeholder {0}: moveList.length
 #: src/features/chess/index.tsx
 msgid "{0, plural, one {# move} other {# moves}}"
-msgstr ""
+msgstr "{0, plural, one {מהלך #} two {# מהלכים} other {# מהלכים}}"
 
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
@@ -1052,11 +1052,12 @@ msgstr "הוסכם על תיקו"
 
 #: src/features/chess/index.tsx
 msgid "Draw offered"
-msgstr ""
+msgstr "הוצע תיקו"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Drawn"
-msgstr ""
+msgstr "תיקו"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1324,7 +1325,7 @@ msgstr "סיים את העברת החשבון"
 
 #: src/features/chess/index.tsx
 msgid "First move"
-msgstr ""
+msgstr "המהלך הראשון"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
@@ -1478,7 +1479,7 @@ msgstr "גדול"
 
 #: src/features/chess/index.tsx
 msgid "Last move"
-msgstr ""
+msgstr "המהלך האחרון"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -1549,8 +1550,9 @@ msgid "Logging out…"
 msgstr "מתנתק…"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Lost"
-msgstr ""
+msgstr "הפסד"
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1696,7 +1698,7 @@ msgstr "החודש הבא"
 
 #: src/features/chess/index.tsx
 msgid "Next move"
-msgstr ""
+msgstr "המהלך הבא"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
@@ -1728,7 +1730,7 @@ msgstr "עדיין אין תגובות"
 
 #: src/features/chess/stats.tsx
 msgid "No completed games"
-msgstr ""
+msgstr "אין משחקים שהסתיימו"
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1901,7 +1903,7 @@ msgstr "פתח פקדי תצוגה"
 
 #: src/features/chess/stats.tsx
 msgid "Opponent"
-msgstr ""
+msgstr "יריב"
 
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
@@ -1968,8 +1970,9 @@ msgid "Pink"
 msgstr "ורוד"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Played"
-msgstr ""
+msgstr "שוחקו"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
@@ -2009,7 +2012,7 @@ msgstr "החודש הקודם"
 
 #: src/features/chess/index.tsx
 msgid "Previous move"
-msgstr ""
+msgstr "המהלך הקודם"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2229,7 +2232,7 @@ msgstr "שינוי גודל סרגל הצד"
 
 #: src/features/chess/stats.tsx
 msgid "Result"
-msgstr ""
+msgstr "תוצאה"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2500,7 +2503,7 @@ msgstr "התחל את הדיון על ידי הוספת התגובה הראשו�
 #: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
-msgstr ""
+msgstr "סטטיסטיקה"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2630,7 +2633,7 @@ msgstr "יום חמישי"
 
 #: src/features/chess/index.tsx
 msgid "Time used"
-msgstr ""
+msgstr "זמן שנוצל"
 
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
@@ -2862,8 +2865,9 @@ msgid "White {0}"
 msgstr "{0} לבן"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Won"
-msgstr ""
+msgstr "ניצחון"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

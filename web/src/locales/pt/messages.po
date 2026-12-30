@@ -56,7 +56,7 @@ msgstr "{0, plural, one {# ficheiro alterado} other {# ficheiros alterados}}"
 #. placeholder {0}: moveList.length
 #: src/features/chess/index.tsx
 msgid "{0, plural, one {# move} other {# moves}}"
-msgstr ""
+msgstr "{0, plural, one {# jogada} many {# jogadas} other {# jogadas}}"
 
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
@@ -1052,11 +1052,12 @@ msgstr "Empate acordado"
 
 #: src/features/chess/index.tsx
 msgid "Draw offered"
-msgstr ""
+msgstr "Empate proposto"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Drawn"
-msgstr ""
+msgstr "Empate"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1324,7 +1325,7 @@ msgstr "Conclua a transferência da sua conta"
 
 #: src/features/chess/index.tsx
 msgid "First move"
-msgstr ""
+msgstr "Primeira jogada"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
@@ -1478,7 +1479,7 @@ msgstr "Grande"
 
 #: src/features/chess/index.tsx
 msgid "Last move"
-msgstr ""
+msgstr "Última jogada"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -1549,8 +1550,9 @@ msgid "Logging out…"
 msgstr "A terminar sessão…"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Lost"
-msgstr ""
+msgstr "Derrota"
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1696,7 +1698,7 @@ msgstr "Mês seguinte"
 
 #: src/features/chess/index.tsx
 msgid "Next move"
-msgstr ""
+msgstr "Jogada seguinte"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
@@ -1728,7 +1730,7 @@ msgstr "Ainda não há comentários"
 
 #: src/features/chess/stats.tsx
 msgid "No completed games"
-msgstr ""
+msgstr "Não há jogos concluídos"
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1901,7 +1903,7 @@ msgstr "Abrir controlos da vista"
 
 #: src/features/chess/stats.tsx
 msgid "Opponent"
-msgstr ""
+msgstr "Adversário"
 
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
@@ -1968,8 +1970,9 @@ msgid "Pink"
 msgstr "Rosa"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Played"
-msgstr ""
+msgstr "Jogados"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
@@ -2009,7 +2012,7 @@ msgstr "Mês anterior"
 
 #: src/features/chess/index.tsx
 msgid "Previous move"
-msgstr ""
+msgstr "Jogada anterior"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2229,7 +2232,7 @@ msgstr "Redimensionar barra lateral"
 
 #: src/features/chess/stats.tsx
 msgid "Result"
-msgstr ""
+msgstr "Resultado"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2500,7 +2503,7 @@ msgstr "Inicie a discussão adicionando o primeiro comentário."
 #: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
-msgstr ""
+msgstr "Estatísticas"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2630,7 +2633,7 @@ msgstr "Quinta-feira"
 
 #: src/features/chess/index.tsx
 msgid "Time used"
-msgstr ""
+msgstr "Tempo utilizado"
 
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
@@ -2862,8 +2865,9 @@ msgid "White {0}"
 msgstr "{0} branco"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Won"
-msgstr ""
+msgstr "Vitória"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

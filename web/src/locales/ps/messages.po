@@ -56,7 +56,7 @@ msgstr "{0, plural, one {# فایل بدل شو} other {# فایلونه بدل 
 #. placeholder {0}: moveList.length
 #: src/features/chess/index.tsx
 msgid "{0, plural, one {# move} other {# moves}}"
-msgstr ""
+msgstr "{0, plural, one {# حرکت} other {# حرکتونه}}"
 
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
@@ -1052,11 +1052,12 @@ msgstr "مساوي ومنل شو"
 
 #: src/features/chess/index.tsx
 msgid "Draw offered"
-msgstr ""
+msgstr "د مساوي وړاندیز وشو"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Drawn"
-msgstr ""
+msgstr "مساوي"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1324,7 +1325,7 @@ msgstr "د خپل حساب لیږد پای ته ورسوئ"
 
 #: src/features/chess/index.tsx
 msgid "First move"
-msgstr ""
+msgstr "لومړی حرکت"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
@@ -1478,7 +1479,7 @@ msgstr "لوی"
 
 #: src/features/chess/index.tsx
 msgid "Last move"
-msgstr ""
+msgstr "وروستی حرکت"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -1549,8 +1550,9 @@ msgid "Logging out…"
 msgstr "لاګ آوټ کیږي…"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Lost"
-msgstr ""
+msgstr "بایلل"
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1696,7 +1698,7 @@ msgstr "راتلونکې میاشت"
 
 #: src/features/chess/index.tsx
 msgid "Next move"
-msgstr ""
+msgstr "راتلونکی حرکت"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
@@ -1728,7 +1730,7 @@ msgstr "تر اوسه هیڅ تبصرې نشته"
 
 #: src/features/chess/stats.tsx
 msgid "No completed games"
-msgstr ""
+msgstr "هیڅ بشپړې شوې لوبې نشته"
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1901,7 +1903,7 @@ msgstr "د لیدلوري کنټرولونه خلاص کړئ"
 
 #: src/features/chess/stats.tsx
 msgid "Opponent"
-msgstr ""
+msgstr "مخالف"
 
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
@@ -1968,8 +1970,9 @@ msgid "Pink"
 msgstr "ګلابي"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Played"
-msgstr ""
+msgstr "لوبېدلي"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
@@ -2009,7 +2012,7 @@ msgstr "تېره میاشت"
 
 #: src/features/chess/index.tsx
 msgid "Previous move"
-msgstr ""
+msgstr "مخکینی حرکت"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2229,7 +2232,7 @@ msgstr "د سایډبار اندازه بدله کړئ"
 
 #: src/features/chess/stats.tsx
 msgid "Result"
-msgstr ""
+msgstr "پایله"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2500,7 +2503,7 @@ msgstr "د لومړۍ تبصرې اضافه کولو سره بحث پیل کړئ
 #: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
-msgstr ""
+msgstr "احصایې"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2630,7 +2633,7 @@ msgstr "پنجشنبه"
 
 #: src/features/chess/index.tsx
 msgid "Time used"
-msgstr ""
+msgstr "کارول شوی وخت"
 
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
@@ -2862,8 +2865,9 @@ msgid "White {0}"
 msgstr "سپین {0}"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Won"
-msgstr ""
+msgstr "بری"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

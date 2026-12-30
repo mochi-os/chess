@@ -56,7 +56,7 @@ msgstr "{0, plural, one {# faýl üýtgedildi} other {# faýl üýtgedildi}}"
 #. placeholder {0}: moveList.length
 #: src/features/chess/index.tsx
 msgid "{0, plural, one {# move} other {# moves}}"
-msgstr ""
+msgstr "{0, plural, one {# hereket} other {# hereket}}"
 
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
@@ -1052,11 +1052,12 @@ msgstr "Deňlik kabul edildi"
 
 #: src/features/chess/index.tsx
 msgid "Draw offered"
-msgstr ""
+msgstr "Deňlik teklip edildi"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Drawn"
-msgstr ""
+msgstr "Deňme-deň"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1324,7 +1325,7 @@ msgstr "Hasabyňyzy göçürip gutaryň"
 
 #: src/features/chess/index.tsx
 msgid "First move"
-msgstr ""
+msgstr "Ilkinji hereket"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
@@ -1478,7 +1479,7 @@ msgstr "Uly"
 
 #: src/features/chess/index.tsx
 msgid "Last move"
-msgstr ""
+msgstr "Soňky hereket"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -1549,8 +1550,9 @@ msgid "Logging out…"
 msgstr "Çykylýar…"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Lost"
-msgstr ""
+msgstr "Ýeňliş"
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1696,7 +1698,7 @@ msgstr "Indiki aý"
 
 #: src/features/chess/index.tsx
 msgid "Next move"
-msgstr ""
+msgstr "Indiki hereket"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
@@ -1728,7 +1730,7 @@ msgstr "Heniz teswirler ýok"
 
 #: src/features/chess/stats.tsx
 msgid "No completed games"
-msgstr ""
+msgstr "Tamamlanan oýun ýok"
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1901,7 +1903,7 @@ msgstr "Görnüş dolandyryşlaryny aç"
 
 #: src/features/chess/stats.tsx
 msgid "Opponent"
-msgstr ""
+msgstr "Garşydaş"
 
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
@@ -1968,8 +1970,9 @@ msgid "Pink"
 msgstr "Gülgüne"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Played"
-msgstr ""
+msgstr "Oýnalan"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
@@ -2009,7 +2012,7 @@ msgstr "Öňki aý"
 
 #: src/features/chess/index.tsx
 msgid "Previous move"
-msgstr ""
+msgstr "Öňki hereket"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2229,7 +2232,7 @@ msgstr "Gapdal paneliň ölçegini üýtget"
 
 #: src/features/chess/stats.tsx
 msgid "Result"
-msgstr ""
+msgstr "Netije"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2500,7 +2503,7 @@ msgstr "Birinji teswiri goşup, ara alyp maslahatlaşmagy başla."
 #: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
-msgstr ""
+msgstr "Statistika"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2630,7 +2633,7 @@ msgstr "Penşenbe"
 
 #: src/features/chess/index.tsx
 msgid "Time used"
-msgstr ""
+msgstr "Sarp edilen wagt"
 
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
@@ -2862,8 +2865,9 @@ msgid "White {0}"
 msgstr "Ak {0}"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Won"
-msgstr ""
+msgstr "Ýeňiş"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

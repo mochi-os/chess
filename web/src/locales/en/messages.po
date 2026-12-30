@@ -1055,6 +1055,7 @@ msgid "Draw offered"
 msgstr "Draw offered"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Drawn"
 msgstr "Drawn"
 
@@ -1549,6 +1550,7 @@ msgid "Logging out…"
 msgstr "Logging out…"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Lost"
 msgstr "Lost"
 
@@ -1968,6 +1970,7 @@ msgid "Pink"
 msgstr "Pink"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Played"
 msgstr "Played"
 
@@ -2862,6 +2865,7 @@ msgid "White {0}"
 msgstr "White {0}"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Won"
 msgstr "Won"
 

@@ -56,7 +56,7 @@ msgstr "{0, plural, one {# fájl módosult} other {# fájl módosult}}"
 #. placeholder {0}: moveList.length
 #: src/features/chess/index.tsx
 msgid "{0, plural, one {# move} other {# moves}}"
-msgstr ""
+msgstr "{0, plural, one {# lépés} other {# lépés}}"
 
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
@@ -1052,11 +1052,12 @@ msgstr "Döntetlen elfogadva"
 
 #: src/features/chess/index.tsx
 msgid "Draw offered"
-msgstr ""
+msgstr "Döntetlen felajánlva"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Drawn"
-msgstr ""
+msgstr "Döntetlen"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1324,7 +1325,7 @@ msgstr "Fejezze be a fiók áthelyezését"
 
 #: src/features/chess/index.tsx
 msgid "First move"
-msgstr ""
+msgstr "Első lépés"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
@@ -1478,7 +1479,7 @@ msgstr "Nagy"
 
 #: src/features/chess/index.tsx
 msgid "Last move"
-msgstr ""
+msgstr "Utolsó lépés"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -1549,8 +1550,9 @@ msgid "Logging out…"
 msgstr "Kijelentkezés…"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Lost"
-msgstr ""
+msgstr "Vereség"
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1696,7 +1698,7 @@ msgstr "Következő hónap"
 
 #: src/features/chess/index.tsx
 msgid "Next move"
-msgstr ""
+msgstr "Következő lépés"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
@@ -1728,7 +1730,7 @@ msgstr "Még nincsenek hozzászólások"
 
 #: src/features/chess/stats.tsx
 msgid "No completed games"
-msgstr ""
+msgstr "Nincsenek befejezett játékok"
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1901,7 +1903,7 @@ msgstr "Nézetvezérlők megnyitása"
 
 #: src/features/chess/stats.tsx
 msgid "Opponent"
-msgstr ""
+msgstr "Ellenfél"
 
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
@@ -1968,8 +1970,9 @@ msgid "Pink"
 msgstr "Rózsaszín"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Played"
-msgstr ""
+msgstr "Lejátszva"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
@@ -2009,7 +2012,7 @@ msgstr "Előző hónap"
 
 #: src/features/chess/index.tsx
 msgid "Previous move"
-msgstr ""
+msgstr "Előző lépés"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2229,7 +2232,7 @@ msgstr "Oldalsáv átméretezése"
 
 #: src/features/chess/stats.tsx
 msgid "Result"
-msgstr ""
+msgstr "Eredmény"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2500,7 +2503,7 @@ msgstr "Indítsa el a beszélgetést az első hozzászólás hozzáadásával."
 #: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
-msgstr ""
+msgstr "Statisztika"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2630,7 +2633,7 @@ msgstr "Csütörtök"
 
 #: src/features/chess/index.tsx
 msgid "Time used"
-msgstr ""
+msgstr "Felhasznált idő"
 
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
@@ -2862,8 +2865,9 @@ msgid "White {0}"
 msgstr "Világos {0}"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Won"
-msgstr ""
+msgstr "Győzelem"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

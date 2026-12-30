@@ -56,7 +56,7 @@ msgstr "{0, plural, one {# ഫയൽ മാറ്റി} other {# ഫയലു�
 #. placeholder {0}: moveList.length
 #: src/features/chess/index.tsx
 msgid "{0, plural, one {# move} other {# moves}}"
-msgstr ""
+msgstr "{0, plural, one {# നീക്കം} other {# നീക്കങ്ങൾ}}"
 
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
@@ -1052,11 +1052,12 @@ msgstr "സമനില അംഗീകരിച്ചു"
 
 #: src/features/chess/index.tsx
 msgid "Draw offered"
-msgstr ""
+msgstr "സമനില വാഗ്ദാനം ചെയ്തു"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Drawn"
-msgstr ""
+msgstr "സമനില"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1324,7 +1325,7 @@ msgstr "നിങ്ങളുടെ അക്കൗണ്ട് മാറ്റ�
 
 #: src/features/chess/index.tsx
 msgid "First move"
-msgstr ""
+msgstr "ആദ്യ നീക്കം"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
@@ -1478,7 +1479,7 @@ msgstr "വലുത്"
 
 #: src/features/chess/index.tsx
 msgid "Last move"
-msgstr ""
+msgstr "അവസാന നീക്കം"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -1549,8 +1550,9 @@ msgid "Logging out…"
 msgstr "ലോഗ് ഔട്ട് ചെയ്യുന്നു…"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Lost"
-msgstr ""
+msgstr "തോൽവി"
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1696,7 +1698,7 @@ msgstr "അടുത്ത മാസം"
 
 #: src/features/chess/index.tsx
 msgid "Next move"
-msgstr ""
+msgstr "അടുത്ത നീക്കം"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
@@ -1728,7 +1730,7 @@ msgstr "അഭിപ്രായങ്ങളൊന്നും ഇതുവര�
 
 #: src/features/chess/stats.tsx
 msgid "No completed games"
-msgstr ""
+msgstr "പൂർത്തിയായ ഗെയിമുകളൊന്നുമില്ല"
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1901,7 +1903,7 @@ msgstr "വ്യൂ നിയന്ത്രണങ്ങൾ തുറക്ക�
 
 #: src/features/chess/stats.tsx
 msgid "Opponent"
-msgstr ""
+msgstr "എതിരാളി"
 
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
@@ -1968,8 +1970,9 @@ msgid "Pink"
 msgstr "പിങ്ക്"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Played"
-msgstr ""
+msgstr "കളിച്ചത്"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
@@ -2009,7 +2012,7 @@ msgstr "മുൻ മാസം"
 
 #: src/features/chess/index.tsx
 msgid "Previous move"
-msgstr ""
+msgstr "മുൻ നീക്കം"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2229,7 +2232,7 @@ msgstr "സൈഡ്ബാറിന്റെ വലുപ്പം മാറ്�
 
 #: src/features/chess/stats.tsx
 msgid "Result"
-msgstr ""
+msgstr "ഫലം"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2500,7 +2503,7 @@ msgstr "ആദ്യത്തെ കമന്റ് ചേർത്ത് ചർ
 #: src/features/chess/stats.tsx
 #: src/features/chess/stats.tsx
 msgid "Statistics"
-msgstr ""
+msgstr "സ്ഥിതിവിവരക്കണക്കുകൾ"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2630,7 +2633,7 @@ msgstr "വ്യാഴാഴ്ച"
 
 #: src/features/chess/index.tsx
 msgid "Time used"
-msgstr ""
+msgstr "ഉപയോഗിച്ച സമയം"
 
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
@@ -2862,8 +2865,9 @@ msgid "White {0}"
 msgstr "വെളുപ്പ് {0}"
 
 #: src/features/chess/stats.tsx
+msgctxt "game"
 msgid "Won"
-msgstr ""
+msgstr "ജയം"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

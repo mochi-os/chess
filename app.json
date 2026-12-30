@@ -4,7 +4,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 
 {
-	"version": "1.107",
+	"version": "1.108",
 	"label": "app.name",
 	"classes": ["game"],
 	"paths": ["chess"],
@@ -15,7 +15,7 @@
 	"require": {"version": {"minimum": "2.0.26"}},
 
 	"database": {
-		"schema": 4,
+		"schema": 5,
 		"file": "chess.db",
 		"create": {"function": "database_create"},
 		"upgrade": {"function": "database_upgrade"},
@@ -32,6 +32,7 @@
 		"-/create": {"function": "action_create"},
 		"-/list": {"function": "action_list", "read": true},
 		"-/new": {"function": "action_new", "read": true},
+		"-/results": {"function": "action_results", "read": true},
 
 		":game": {"file": "web/dist/index.html"},
 		":game/-/view": {"function": "action_view", "read": true},
