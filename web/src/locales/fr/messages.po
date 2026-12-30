@@ -53,6 +53,11 @@ msgstr "[non défini]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# fichier modifié} other {# fichiers modifiés}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/chess/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -76,10 +81,6 @@ msgstr "{0, plural, one {+# imbriqué} other {+# imbriqués}}"
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{colorName} captured {0}"
 msgstr "{colorName} a capturé {0}"
-
-#: src/features/chess/components/captured-pieces-strip.tsx
-msgid "{colorName} has not captured any pieces"
-msgstr "{colorName} n'a capturé aucune pièce"
 
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{count, plural, one {# bishop} other {# bishops}}"
@@ -164,14 +165,6 @@ msgstr "À {opponentName} de jouer"
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
 msgstr "{sentLabel} sur {totalLabel}"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} played <0>{san}</0>"
-msgstr "{subject} a joué <0>{san}</0>"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} took <0>{san}</0>"
-msgstr "{subject} a pris <0>{san}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -398,10 +391,12 @@ msgid "At sea"
 msgstr "En mer"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "Joindre des fichiers au commentaire"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "Joindre des fichiers à la réponse"
 
@@ -627,6 +622,7 @@ msgstr "Échec et mat — {opponentName} gagne"
 msgid "Checkmate — you win!"
 msgstr "Échec et mat — tu gagnes !"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
@@ -891,6 +887,7 @@ msgid "Data conflict"
 msgstr "Conflit de données"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Date"
 
@@ -1054,8 +1051,12 @@ msgid "Draw agreed"
 msgstr "Nulle acceptée"
 
 #: src/features/chess/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Nulle proposée — en attente de {opponentName}"
+msgid "Draw offered"
+msgstr ""
+
+#: src/features/chess/stats.tsx
+msgid "Drawn"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1321,6 +1322,10 @@ msgstr "Fichiers"
 msgid "Finish moving your account"
 msgstr "Terminez de déplacer votre compte"
 
+#: src/features/chess/index.tsx
+msgid "First move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
 msgstr "Indicateurs"
@@ -1471,6 +1476,10 @@ msgstr "cavalier"
 msgid "Large"
 msgstr "Grand"
 
+#: src/features/chess/index.tsx
+msgid "Last move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
 msgstr "Disposition"
@@ -1538,6 +1547,10 @@ msgstr "Déconnexion réussie"
 #: ../../../lib/web/src/components/sign-out-dialog.tsx
 msgid "Logging out…"
 msgstr "Déconnexion en cours…"
+
+#: src/features/chess/stats.tsx
+msgid "Lost"
+msgstr ""
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1681,6 +1694,10 @@ msgstr "Image suivante"
 msgid "Next month"
 msgstr "Mois suivant"
 
+#: src/features/chess/index.tsx
+msgid "Next move"
+msgstr ""
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Année suivante"
@@ -1708,6 +1725,10 @@ msgstr "Aucun changement à afficher"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Aucun commentaire pour le moment"
+
+#: src/features/chess/stats.tsx
+msgid "No completed games"
+msgstr ""
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1878,6 +1899,10 @@ msgstr "Ouvrir les actions de la vue"
 msgid "Open view controls"
 msgstr "Ouvrir les contrôles de la vue"
 
+#: src/features/chess/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Option name"
@@ -1942,6 +1967,10 @@ msgctxt "colour"
 msgid "Pink"
 msgstr "Rose"
 
+#: src/features/chess/stats.tsx
+msgid "Played"
+msgstr ""
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -1977,6 +2006,10 @@ msgstr "Image précédente"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous month"
 msgstr "Mois précédent"
+
+#: src/features/chess/index.tsx
+msgid "Previous move"
+msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2193,6 +2226,10 @@ msgstr "Abandonner la partie ?"
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
 msgstr "Redimensionner la barre latérale"
+
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2459,6 +2496,12 @@ msgstr "Démarrer la partie"
 msgid "Start the discussion by adding the first comment."
 msgstr "Lancez la discussion en ajoutant le premier commentaire."
 
+#: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
+#: src/features/chess/stats.tsx
+msgid "Statistics"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Stop watching"
@@ -2584,6 +2627,10 @@ msgstr "Cette action supprime définitivement la partie et son chat. Cette actio
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "Jeudi"
+
+#: src/features/chess/index.tsx
+msgid "Time used"
+msgstr ""
 
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
@@ -2814,6 +2861,10 @@ msgstr "Blanc"
 msgid "White {0}"
 msgstr "{0} blanc"
 
+#: src/features/chess/stats.tsx
+msgid "Won"
+msgstr ""
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "Année"
@@ -2822,7 +2873,7 @@ msgstr "Année"
 msgid "Yes"
 msgstr "Oui"
 
-#: src/features/chess/components/chat-message-list.tsx
+#: src/features/chess/index.tsx
 msgid "You"
 msgstr "Vous"
 

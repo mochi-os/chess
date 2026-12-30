@@ -6,7 +6,7 @@ import type {
   UseInfiniteQueryResult,
   InfiniteData,
 } from '@tanstack/react-query'
-import { Trans, useLingui } from '@lingui/react/macro'
+import { useLingui } from '@lingui/react/macro'
 import { GameChatMessageList } from '@mochi/web'
 import type { GameMessage, GetMessagesResponse } from '@/api/games'
 
@@ -43,20 +43,6 @@ export function ChatMessageList({
         drawOffered: (name) => t`${name} offered a draw`,
         drawAgreed: t`Draw agreed`,
         drawDeclined: (name) => t`${name} declined the draw`,
-      }}
-      renderMove={(message, isSent) => {
-        // A capture is worth calling out; SAN marks one with an "x".
-        const san = message.body
-        const subject = isSent ? t`You` : message.name
-        return san.includes('x') ? (
-          <Trans>
-            {subject} took <span className='font-mono'>{san}</span>
-          </Trans>
-        ) : (
-          <Trans>
-            {subject} played <span className='font-mono'>{san}</span>
-          </Trans>
-        )
       }}
     />
   )

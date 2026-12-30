@@ -53,6 +53,11 @@ msgstr "[ບໍ່ໄດ້ຕັ້ງຄ່າ]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {ປ່ຽນແປງ # ໄຟລ໌} other {ປ່ຽນແປງ # ໄຟລ໌}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/chess/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -76,10 +81,6 @@ msgstr "{0, plural, other {+# ຊັ້ນຍ່ອຍ}}"
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{colorName} captured {0}"
 msgstr "{colorName} ຈັບ {0}"
-
-#: src/features/chess/components/captured-pieces-strip.tsx
-msgid "{colorName} has not captured any pieces"
-msgstr "{colorName} ຍັງບໍ່ໄດ້ຈັບໝາກໃດໆ"
 
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{count, plural, one {# bishop} other {# bishops}}"
@@ -164,14 +165,6 @@ msgstr "ຮອດເວນຂອງ {opponentName}"
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
 msgstr "{sentLabel} ຈາກ {totalLabel}"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} played <0>{san}</0>"
-msgstr "{subject} ຫຼິ້ນ <0>{san}</0>"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} took <0>{san}</0>"
-msgstr "{subject} ເອົາ <0>{san}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -398,10 +391,12 @@ msgid "At sea"
 msgstr "ຢູ່ທະເລ"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "ແນບໄຟລ໌ຄຳເຫັນ"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "ແນບໄຟລ໌ຕອບກັບ"
 
@@ -627,6 +622,7 @@ msgstr "ຮຸກຈົນ — {opponentName} ຊະນະ"
 msgid "Checkmate — you win!"
 msgstr "ຮຸກຈົນ — ເຈົ້າຊະນະ!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
@@ -891,6 +887,7 @@ msgid "Data conflict"
 msgstr "ຂໍ້ມູນຂັດແຍ່ງກັນ"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "ວັນທີ"
 
@@ -1054,8 +1051,12 @@ msgid "Draw agreed"
 msgstr "ຕົກລົງເສມີກັນ"
 
 #: src/features/chess/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "ສະເໜີສະເໝີ — ກຳລັງລໍຖ້າ {opponentName}"
+msgid "Draw offered"
+msgstr ""
+
+#: src/features/chess/stats.tsx
+msgid "Drawn"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1321,6 +1322,10 @@ msgstr "ໄຟລ໌"
 msgid "Finish moving your account"
 msgstr "ສຳເລັດການຍ້າຍບັນຊີ"
 
+#: src/features/chess/index.tsx
+msgid "First move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
 msgstr "ທຸງ"
@@ -1471,6 +1476,10 @@ msgstr "ໄນທ໌"
 msgid "Large"
 msgstr "ໃຫຍ່"
 
+#: src/features/chess/index.tsx
+msgid "Last move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
 msgstr "ຮູບແບບ"
@@ -1538,6 +1547,10 @@ msgstr "ອອກຈາກລະບົບສຳເລັດແລ້ວ"
 #: ../../../lib/web/src/components/sign-out-dialog.tsx
 msgid "Logging out…"
 msgstr "ກຳລັງອອກຈາກລະບົບ…"
+
+#: src/features/chess/stats.tsx
+msgid "Lost"
+msgstr ""
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1681,6 +1694,10 @@ msgstr "ຮູບຕໍ່ໄປ"
 msgid "Next month"
 msgstr "ເດືອນໜ້າ"
 
+#: src/features/chess/index.tsx
+msgid "Next move"
+msgstr ""
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "ປີໜ້າ"
@@ -1708,6 +1725,10 @@ msgstr "ບໍ່ມີການປ່ຽນແປງທີ່ຈະສະແດ
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "ຍັງບໍ່ມີຄຳເຫັນ"
+
+#: src/features/chess/stats.tsx
+msgid "No completed games"
+msgstr ""
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1878,6 +1899,10 @@ msgstr "ເປີດການກະທຳມຸມມອງ"
 msgid "Open view controls"
 msgstr "ເປີດການຄວບຄຸມມຸມມອງ"
 
+#: src/features/chess/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Option name"
@@ -1942,6 +1967,10 @@ msgctxt "colour"
 msgid "Pink"
 msgstr "ບົວ"
 
+#: src/features/chess/stats.tsx
+msgid "Played"
+msgstr ""
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -1977,6 +2006,10 @@ msgstr "ຮູບກ່ອນໜ້າ"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous month"
 msgstr "ເດືອນກ່ອນໜ້າ"
+
+#: src/features/chess/index.tsx
+msgid "Previous move"
+msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2193,6 +2226,10 @@ msgstr "ຍອມແພ້ເກມ?"
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
 msgstr "ປັບຂະໜາດແຖບຂ້າງ"
+
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2459,6 +2496,12 @@ msgstr "ເລີ່ມເກມ"
 msgid "Start the discussion by adding the first comment."
 msgstr "ເລີ່ມການສົນທະນາໂດຍການເພີ່ມຄຳເຫັນທຳອິດ."
 
+#: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
+#: src/features/chess/stats.tsx
+msgid "Statistics"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Stop watching"
@@ -2584,6 +2627,10 @@ msgstr "ການດຳເນີນການນີ້ຈະລົບເກມ �
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "ວັນພະຫັດ"
+
+#: src/features/chess/index.tsx
+msgid "Time used"
+msgstr ""
 
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
@@ -2814,6 +2861,10 @@ msgstr "ຂາວ"
 msgid "White {0}"
 msgstr "ຂາວ {0}"
 
+#: src/features/chess/stats.tsx
+msgid "Won"
+msgstr ""
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "ປີ"
@@ -2822,7 +2873,7 @@ msgstr "ປີ"
 msgid "Yes"
 msgstr "ແມ່ນ"
 
-#: src/features/chess/components/chat-message-list.tsx
+#: src/features/chess/index.tsx
 msgid "You"
 msgstr "ທ່ານ"
 

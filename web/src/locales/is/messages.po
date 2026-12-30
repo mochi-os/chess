@@ -53,6 +53,11 @@ msgstr "[ekki stillt]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# skrá breytt} other {# skrám breytt}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/chess/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -76,10 +81,6 @@ msgstr "{0, plural, one {+# undirliður} other {+# undirliðir}}"
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{colorName} captured {0}"
 msgstr "{colorName} drap {0}"
-
-#: src/features/chess/components/captured-pieces-strip.tsx
-msgid "{colorName} has not captured any pieces"
-msgstr "{colorName} hefur ekki drepið neina menn"
 
 #: src/features/chess/components/captured-pieces-strip.tsx
 msgid "{count, plural, one {# bishop} other {# bishops}}"
@@ -164,14 +165,6 @@ msgstr "{opponentName} á leik"
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
 msgstr "{sentLabel} af {totalLabel}"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} played <0>{san}</0>"
-msgstr "{subject} lék <0>{san}</0>"
-
-#: src/features/chess/components/chat-message-list.tsx
-msgid "{subject} took <0>{san}</0>"
-msgstr "{subject} drap <0>{san}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -398,10 +391,12 @@ msgid "At sea"
 msgstr "Á sjó"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "Hengja við skrár í athugasemd"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "Hengja við skrár í svari"
 
@@ -627,6 +622,7 @@ msgstr "Skákmát — {opponentName} vinnur"
 msgid "Checkmate — you win!"
 msgstr "Skákmát — þú vinnur!"
 
+#: src/features/chess/components/chess-board.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
 #: src/features/chess/index.tsx
@@ -891,6 +887,7 @@ msgid "Data conflict"
 msgstr "Gagnaárekstur"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/chess/stats.tsx
 msgid "Date"
 msgstr "Dagsetning"
 
@@ -1054,8 +1051,12 @@ msgid "Draw agreed"
 msgstr "Jafntefli samþykkt"
 
 #: src/features/chess/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Boð um jafntefli — beðið eftir {opponentName}"
+msgid "Draw offered"
+msgstr ""
+
+#: src/features/chess/stats.tsx
+msgid "Drawn"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1321,6 +1322,10 @@ msgstr "Skrár"
 msgid "Finish moving your account"
 msgstr "Kláraðu að færa reikninginn þinn"
 
+#: src/features/chess/index.tsx
+msgid "First move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
 msgstr "Flögg"
@@ -1471,6 +1476,10 @@ msgstr "riddari"
 msgid "Large"
 msgstr "Stórt"
 
+#: src/features/chess/index.tsx
+msgid "Last move"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
 msgstr "Umgjörð"
@@ -1538,6 +1547,10 @@ msgstr "Útskráning tókst"
 #: ../../../lib/web/src/components/sign-out-dialog.tsx
 msgid "Logging out…"
 msgstr "Útskrái…"
+
+#: src/features/chess/stats.tsx
+msgid "Lost"
+msgstr ""
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
@@ -1681,6 +1694,10 @@ msgstr "Næsta mynd"
 msgid "Next month"
 msgstr "Næsti mánuður"
 
+#: src/features/chess/index.tsx
+msgid "Next move"
+msgstr ""
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Næsta ár"
@@ -1708,6 +1725,10 @@ msgstr "Engar breytingar til að birta"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Engar athugasemdir ennþá"
+
+#: src/features/chess/stats.tsx
+msgid "No completed games"
+msgstr ""
 
 #: src/features/chess/components/new-game.tsx
 msgid "No friends found"
@@ -1878,6 +1899,10 @@ msgstr "Opna skoðanaaðgerðir"
 msgid "Open view controls"
 msgstr "Opna skoðanastýringar"
 
+#: src/features/chess/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Option name"
@@ -1942,6 +1967,10 @@ msgctxt "colour"
 msgid "Pink"
 msgstr "Bleikur"
 
+#: src/features/chess/stats.tsx
+msgid "Played"
+msgstr ""
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -1977,6 +2006,10 @@ msgstr "Fyrri mynd"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous month"
 msgstr "Fyrri mánuður"
+
+#: src/features/chess/index.tsx
+msgid "Previous move"
+msgstr ""
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Previous year"
@@ -2193,6 +2226,10 @@ msgstr "Gefast upp í leik?"
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
 msgstr "Breyta stærð hliðarstiku"
+
+#: src/features/chess/stats.tsx
+msgid "Result"
+msgstr ""
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2459,6 +2496,12 @@ msgstr "Hefja leik"
 msgid "Start the discussion by adding the first comment."
 msgstr "Hefjaðu umræðuna með því að bæta við fyrstu athugasemdinni."
 
+#: src/components/layout/chess-layout.tsx
+#: src/features/chess/stats.tsx
+#: src/features/chess/stats.tsx
+msgid "Statistics"
+msgstr ""
+
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Stop watching"
@@ -2584,6 +2627,10 @@ msgstr "Þetta eyðir leiknum og spjallinu varanlega. Ekki er hægt að afturkal
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "Fimmtudagur"
+
+#: src/features/chess/index.tsx
+msgid "Time used"
+msgstr ""
 
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
@@ -2814,6 +2861,10 @@ msgstr "Hvítur"
 msgid "White {0}"
 msgstr "Hvítt {0}"
 
+#: src/features/chess/stats.tsx
+msgid "Won"
+msgstr ""
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "Ár"
@@ -2822,7 +2873,7 @@ msgstr "Ár"
 msgid "Yes"
 msgstr "Já"
 
-#: src/features/chess/components/chat-message-list.tsx
+#: src/features/chess/index.tsx
 msgid "You"
 msgstr "Þú"
 

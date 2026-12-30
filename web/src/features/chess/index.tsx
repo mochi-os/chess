@@ -4,15 +4,23 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from '@tanstack/react-router'
+import { plural } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
 import {
   useAuthStore,
   usePageTitle,
   Main,
   GeneralError,
-  GameHeader,
-  GameHeaderStat,
-  GameHeaderStoneDot,
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  GameBoardArea,
+  GameBoardFrame,
+  GameMoveList,
+  GamePlayerBar,
+  GameStatusPanel,
   IconButton,
   getErrorMessage,
   toast,
@@ -21,26 +29,32 @@ import {
   GameResignDialog,
   GameDeleteDialog,
   GamePlaceholderPage,
+  GameReplayControls,
   useGameChatMessages,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
+  useGameReplay,
+  useLoadAllPages,
+  useNow,
+  formatTimeUsed,
+  endedBetweenMoves,
+  timeUsed,
   getAppPath,
   openGame,
   tryPath,
 } from '@mochi/web'
 import { Chess } from 'chess.js'
 import {
-  MoreHorizontal,
   Trash2,
   Flag,
   Handshake,
   RotateCcw,
   MessageCircle,
+  MoreHorizontal,
+  Timer,
 } from 'lucide-react'
 import endpoints from '@/api/endpoints'
 import { lastMove as lastMoveOf, resume } from '@/lib/pgn'
+import { gameRecord } from '@/lib/record'
+import { replayPositions } from '@/lib/replay'
 import { useSidebarContext } from '@/context/sidebar-context'
 import { setLastGame } from '@/hooks/useGameStorage'
 import { useGameWebsocket } from '@/hooks/useGameWebsocket'
@@ -57,10 +71,12 @@ import {
   useDrawAcceptMutation,
   useDrawDeclineMutation,
 } from '@/hooks/useGames'
+import { CapturedPiecesStrip } from './components/captured-pieces-strip'
 import { ChatMessageList } from './components/chat-message-list'
 import { ChessBoard } from './components/chess-board'
 import { DrawOfferBanner } from './components/draw-offer-banner'
 import { GameEmptyState } from './components/game-empty-state'
+import { getCapturedPiecesSummary, materialLead } from './lib/captured-pieces'
 
 export function ChessGame() {
   const { t } = useLingui()
@@ -72,8 +88,11 @@ export function ChessGame() {
   const [showResignDialog, setShowResignDialog] = useState(false)
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [showMobileChat, setShowMobileChat] = useState(false)
-  const { identity: currentUserIdentity, initialize: initializeAuth } =
-    useAuthStore()
+  const {
+    identity: currentUserIdentity,
+    name: myName,
+    initialize: initializeAuth,
+  } = useAuthStore()
 
   useEffect(() => {
     initializeAuth()
@@ -129,24 +148,101 @@ export function ChessGame() {
     }
   }, [game?.fen])
 
-  // From the record, so it marks the opponent's move as well as ours and
-  // follows the game that is open.
-  const lastMove = useMemo(
-    () => (game?.fen ? lastMoveOf(game.fen, game.pgn) : null),
-    [game?.fen, game?.pgn]
-  )
-
-  const myColor =
-    game && myIdentity ? (game.white === myIdentity ? 'w' : 'b') : 'w'
-  const isMyTurn = chess ? chess.turn() === myColor : false
-  const isCheck = chess ? chess.isCheck() : false
-
   // Messages, by the game the address names: they need nothing from the list
   // or the detail, and the server refuses a game the caller cannot see.
   const messagesQuery = useInfiniteMessagesQuery(selectedGameId, {
     enabled: !gameDetailError,
   })
   const chatMessages = useGameChatMessages(messagesQuery.data?.pages)
+
+  // The clocks and the record need every page of the activity.
+  const activityComplete = useLoadAllPages(messagesQuery, Boolean(game))
+
+  // Every move, live games included, for the move list, and the record the
+  // rest of the view reads. The replay below is only built once the game has
+  // ended.
+  const record = useMemo(
+    () =>
+      gameRecord(
+        game?.fen ?? '',
+        game?.pgn ?? '',
+        activityComplete
+          ? chatMessages.filter((m) => m.type === 'move').map((m) => m.body)
+          : []
+      ),
+    [game?.fen, game?.pgn, activityComplete, chatMessages]
+  )
+  const moveList = record.moves
+
+  // From the record, so it marks the opponent's move as well as ours and
+  // follows the game that is open.
+  const lastMove = useMemo(
+    () => (game?.fen ? lastMoveOf(game.fen, record.pgn) : null),
+    [game?.fen, record.pgn]
+  )
+
+  // Only an ended game steps back: on a live one an earlier position would
+  // look playable and is not.
+  const positions = useMemo(
+    () =>
+      game?.fen && game.status !== 'active' && record.replayable
+        ? replayPositions(game.fen, record.pgn)
+        : [],
+    [game?.fen, game?.status, record]
+  )
+  const replay = useGameReplay(positions.length)
+  const shown = replay.atEnd ? null : positions[replay.index]
+
+  const myColor =
+    game && myIdentity ? (game.white === myIdentity ? 'w' : 'b') : 'w'
+  const isMyTurn = chess ? chess.turn() === myColor : false
+  const isCheck = chess ? chess.isCheck() : false
+
+  // The position on the board, which during a replay is an earlier one.
+  const shownFen = shown?.fen ?? game?.fen ?? ''
+  const shownPgn = shown?.pgn ?? record.pgn
+  const captured = useMemo(
+    () => (shownFen ? getCapturedPiecesSummary(shownFen, shownPgn) : null),
+    [shownFen, shownPgn]
+  )
+  const lead = useMemo(
+    () => (shownFen ? materialLead(shownFen) : 0),
+    [shownFen]
+  )
+
+  // Time used comes from when each move was made, so it waits for every page
+  // of the activity. Shown before then it would undercount.
+  const opponentId = game
+    ? game.identity === myIdentity
+      ? game.opponent
+      : game.identity
+    : ''
+  const live = game?.status === 'active'
+  const now = useNow(live)
+  const used = useMemo(() => {
+    if (!game || !activityComplete) return null
+    const stamps = chatMessages
+      .filter((m) => m.type === 'move')
+      .map((m) => ({ member: m.member, created: m.created }))
+    const until = live ? now : endedBetweenMoves(game, chatMessages)
+    return timeUsed(
+      stamps,
+      game.created,
+      until !== null && chess
+        ? { toMove: chess.turn() === myColor ? myIdentity : opponentId, until }
+        : undefined
+    )
+  }, [
+    game,
+    activityComplete,
+    chatMessages,
+    live,
+    chess,
+    myColor,
+    myIdentity,
+    opponentId,
+    now,
+  ])
 
   // Send message
   const sendMessageMutation = useSendMessageMutation({
@@ -398,12 +494,209 @@ export function ChessGame() {
         ) ?? null)
       : null
 
+  // An asset of one of the two players, through this app's own game-bound
+  // route (see opponentAssetUrl).
+  const playerAssetUrl = (player: string, asset: 'avatar' | 'style') =>
+    player && selectedGameId
+      ? (tryPath(
+          () =>
+            getAppPath() + endpoints.game.asset(selectedGameId, player, asset)
+        ) ?? null)
+      : null
+
+  const opponentColor = myColor === 'w' ? 'b' : 'w'
+  const colorName = (color: 'w' | 'b') => (color === 'w' ? t`White` : t`Black`)
+  const clockOf = (player: string, running: boolean) =>
+    used
+      ? {
+          value: formatTimeUsed(used[player] ?? 0),
+          label: t`Time used`,
+          running,
+        }
+      : null
+  // The lead is shown on the side that has it, as "+3".
+  const leadOf = (color: 'w' | 'b') => {
+    const mine = color === 'w' ? lead : -lead
+    return mine > 0 ? `+${mine}` : null
+  }
+
+  const topRow = game ? (
+    <GamePlayerBar
+      name={opponentName}
+      avatarName={opponentName}
+      avatarUrl={opponentAssetUrl('avatar')}
+      avatarStyleUrl={opponentAssetUrl('style')}
+      color={opponentColor === 'w' ? 'white' : 'black'}
+      colorLabel={colorName(opponentColor)}
+      captures={
+        captured ? (
+          <CapturedPiecesStrip
+            capturedByColor={opponentColor}
+            pieces={
+              opponentColor === 'w'
+                ? captured.capturedByWhite
+                : captured.capturedByBlack
+            }
+          />
+        ) : null
+      }
+      score={leadOf(opponentColor)}
+      clock={clockOf(opponentId, live && !isMyTurn)}
+      actions={
+        <IconButton
+          variant='ghost'
+          className='lg:hidden'
+          onClick={() => setShowMobileChat(true)}
+          label={t`Open chat panel`}
+        >
+          <MessageCircle className='size-4' />
+        </IconButton>
+      }
+    />
+  ) : null
+
+  const bottomRow = game ? (
+    <GamePlayerBar
+      name={t`You`}
+      avatarName={myName}
+      avatarUrl={playerAssetUrl(myIdentity, 'avatar')}
+      avatarStyleUrl={playerAssetUrl(myIdentity, 'style')}
+      color={myColor === 'w' ? 'white' : 'black'}
+      colorLabel={colorName(myColor)}
+      captures={
+        captured ? (
+          <CapturedPiecesStrip
+            capturedByColor={myColor}
+            pieces={
+              myColor === 'w'
+                ? captured.capturedByWhite
+                : captured.capturedByBlack
+            }
+          />
+        ) : null
+      }
+      score={leadOf(myColor)}
+      clock={clockOf(myIdentity, live && isMyTurn)}
+    />
+  ) : null
+
+  // Play time runs from the start to now on a live game, and to the last
+  // change on an ended one, which is when it ended.
+  const playTime = game ? (live ? now : game.updated) - game.created : 0
+
+  const statusPanel = {
+    status:
+      game && live && game.draw_offer && game.draw_offer === myIdentity ? (
+        <>
+          {headline}
+          <span className='text-muted-foreground font-normal'>
+            {' · '}
+            {t`Draw offered`}
+          </span>
+        </>
+      ) : (
+        headline
+      ),
+    meta: game ? (
+      <>
+        <Timer className='size-3.5' aria-hidden='true' />
+        {formatTimeUsed(playTime)}
+        {' · '}
+        {plural(moveList.length, { one: '# move', other: '# moves' })}
+      </>
+    ) : undefined,
+    // Only while the game is on: resigning leaves the offer set on the
+    // server, and an ended game showed it, with Accept and Decline the server
+    // then refused.
+    banner:
+      game && live && game.draw_offer && game.draw_offer !== myIdentity ? (
+        <DrawOfferBanner
+          opponentName={opponentName}
+          onAccept={handleDrawAccept}
+          onDecline={handleDrawDecline}
+          isAccepting={drawAcceptMutation.isPending}
+          isDeclining={drawDeclineMutation.isPending}
+        />
+      ) : undefined,
+    menu:
+      game && live ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <IconButton variant='ghost' label={t`Open game actions`}>
+              <MoreHorizontal className='size-4' />
+            </IconButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align='end' className='w-48'>
+            {!game.draw_offer && (
+              <DropdownMenuItem
+                onSelect={handleDrawOffer}
+                disabled={drawOfferMutation.isPending}
+              >
+                <Handshake className='size-4' />
+                <Trans>Offer draw</Trans>
+              </DropdownMenuItem>
+            )}
+            <DropdownMenuItem onSelect={() => setShowResignDialog(true)}>
+              <Flag className='size-4' />
+              <Trans>Resign</Trans>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : undefined,
+    actions:
+      !game || live ? undefined : (
+        <>
+          <Button
+            variant='outline'
+            size='sm'
+            onClick={handleRematch}
+            disabled={rematchMutation.isPending}
+          >
+            <RotateCcw className='size-4' />
+            <Trans>Rematch</Trans>
+          </Button>
+          <Button
+            variant='outline'
+            size='sm'
+            onClick={() => setShowDeleteDialog(true)}
+          >
+            <Trash2 className='size-4' />
+            <Trans>Delete game</Trans>
+          </Button>
+        </>
+      ),
+    controls:
+      replay.lastIndex > 0 ? (
+        <GameReplayControls
+          replay={replay}
+          labels={{
+            first: t`First move`,
+            back: t`Previous move`,
+            forward: t`Next move`,
+            last: t`Last move`,
+          }}
+        />
+      ) : undefined,
+  }
+
   return (
     <>
       <div className='flex h-full flex-col overflow-hidden'>
         <Main className='flex min-h-0 flex-1 overflow-hidden'>
-          {/* Left: Board */}
-          <div className='flex min-h-0 flex-1 flex-col px-2 pb-2 sm:px-4'>
+          {/* Left: Board. Narrow views have no side column: the state of
+              play, the actions and the replay bar sit with the board. */}
+          <GameBoardArea
+            banner={gameDetailError ? undefined : statusPanel.banner}
+            panel={
+              game && !isLoadingDetail && !gameDetailError ? (
+                <GameStatusPanel
+                  className='px-0 pb-0'
+                  {...statusPanel}
+                  banner={undefined}
+                />
+              ) : undefined
+            }
+          >
             {isLoadingDetail ? (
               <Skeleton className='mx-auto aspect-square w-full max-w-[560px]' />
             ) : gameDetailError ? (
@@ -413,136 +706,70 @@ export function ChessGame() {
                 mode='inline'
                 reset={refetchGameDetail}
               />
-            ) : game ? (
-              <>
-                <div className='shrink-0'>
-                  <GameHeader
-                    variant='strip'
-                    myTurn={game.status === 'active' ? isMyTurn : undefined}
-                    title={opponentName}
-                    opponentName={opponentName}
-                    opponentAvatarUrl={opponentAssetUrl('avatar')}
-                    opponentStyleUrl={opponentAssetUrl('style')}
-                    status={headline}
-                    stats={
-                      <GameHeaderStat
-                        icon={
-                          <GameHeaderStoneDot
-                            color={myColor === 'w' ? 'white' : 'black'}
-                          />
-                        }
-                        label={myColor === 'w' ? t`White` : t`Black`}
-                      />
-                    }
-                    actions={
-                      <>
-                        <IconButton
-                          variant='ghost'
-                          className='lg:hidden'
-                          onClick={() => setShowMobileChat(true)}
-                          label={t`Open chat panel`}
-                        >
-                          <MessageCircle className='size-4' />
-                        </IconButton>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <IconButton
-                              variant='ghost'
-                              label={t`Open game actions`}
-                            >
-                              <MoreHorizontal className='size-4' />
-                            </IconButton>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align='end' className='w-48'>
-                            {game.status === 'active' ? (
-                              <>
-                                {!game.draw_offer && (
-                                  <DropdownMenuItem
-                                    onClick={handleDrawOffer}
-                                    disabled={drawOfferMutation.isPending}
-                                  >
-                                    <Handshake className='me-2 size-4' />{' '}
-                                    <Trans>Offer draw</Trans>
-                                  </DropdownMenuItem>
-                                )}
-                                <DropdownMenuItem
-                                  onClick={() => setShowResignDialog(true)}
-                                >
-                                  <Flag className='me-2 size-4' />{' '}
-                                  <Trans>Resign</Trans>
-                                </DropdownMenuItem>
-                              </>
-                            ) : (
-                              <>
-                                <DropdownMenuItem
-                                  onClick={handleRematch}
-                                  disabled={rematchMutation.isPending}
-                                >
-                                  <RotateCcw className='me-2 size-4' />{' '}
-                                  <Trans>Rematch</Trans>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  onClick={() => setShowDeleteDialog(true)}
-                                >
-                                  <Trash2 className='me-2 size-4' />{' '}
-                                  <Trans>Delete game</Trans>
-                                </DropdownMenuItem>
-                              </>
-                            )}
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </>
-                    }
-                    banner={
-                      game.draw_offer ? (
-                        game.draw_offer === myIdentity ? (
-                          <p className='text-muted-foreground text-sm'>
-                            <Trans>
-                              Draw offered — waiting for {opponentName}
-                            </Trans>
-                          </p>
-                        ) : (
-                          <DrawOfferBanner
-                            opponentName={opponentName}
-                            onAccept={handleDrawAccept}
-                            onDecline={handleDrawDecline}
-                            isAccepting={drawAcceptMutation.isPending}
-                            isDeclining={drawDeclineMutation.isPending}
-                          />
-                        )
-                      ) : undefined
-                    }
+            ) : game && chess ? (
+              <GameBoardFrame
+                top={topRow}
+                board={
+                  <ChessBoard
+                    fen={shownFen}
+                    myColor={myColor}
+                    isMyTurn={isMyTurn}
+                    gameStatus={game.status}
+                    onMove={handleMove}
+                    lastMove={shown ? shown.lastMove : lastMove}
                   />
-                </div>
-                <div
-                  className='mt-3 min-h-0 flex-1'
-                  style={{ containerType: 'size' }}
-                >
-                  {chess ? (
-                    <ChessBoard
-                      fen={game.fen}
-                      pgn={game.pgn}
-                      myColor={myColor}
-                      isMyTurn={isMyTurn}
-                      gameStatus={game.status}
-                      onMove={handleMove}
-                      lastMove={lastMove}
-                    />
-                  ) : (
-                    // The stored FEN would not load (see the chess useMemo).
-                    // The board is unrenderable but the rest of the view -
-                    // chat, resign, delete - stays functional, so the game
-                    // can still be ended and removed.
-                    <GeneralError minimal />
-                  )}
-                </div>
+                }
+                bottom={bottomRow}
+              />
+            ) : game ? (
+              // The stored FEN would not load (see the chess useMemo). The
+              // board is unrenderable but the rest of the view - chat, resign,
+              // delete - stays functional, so the game can still be ended and
+              // removed.
+              <>
+                {topRow}
+                <GeneralError minimal />
               </>
             ) : null}
-          </div>
+          </GameBoardArea>
 
           {/* Right: Chat sidebar, plus the mobile sheet through its portal */}
           <GameChatPanels
             sidebarClassName='hidden lg:flex w-72 xl:w-80'
+            sidebarAside={
+              game ? (
+                <GameStatusPanel
+                  {...statusPanel}
+                  moves={
+                    <GameMoveList
+                      className='min-h-0'
+                      moves={moveList}
+                      current={
+                        positions.length ? replay.index : moveList.length
+                      }
+                      onSelect={positions.length ? replay.goTo : undefined}
+                    />
+                  }
+                />
+              ) : undefined
+            }
+            sheetAside={
+              moveList.length > 0 ? (
+                <GameMoveList
+                  moves={moveList}
+                  current={positions.length ? replay.index : moveList.length}
+                  // The sheet covers the board, so picking a move closes it.
+                  onSelect={
+                    positions.length
+                      ? (position) => {
+                          replay.goTo(position)
+                          setShowMobileChat(false)
+                        }
+                      : undefined
+                  }
+                />
+              ) : undefined
+            }
             title={<Trans>Chat</Trans>}
             messageList={
               <ChatMessageList

@@ -97,3 +97,26 @@ export function getCapturedPiecesSummary(
     capturedByBlack: toCapturedPieceList(white),
   }
 }
+
+const PIECE_VALUES: Record<CapturedPieceType, number> = {
+  p: 1,
+  n: 3,
+  b: 3,
+  r: 5,
+  q: 9,
+}
+
+/**
+ * White's material lead in a position, in pawns: positive when white is
+ * ahead, negative when black is. Read from the pieces on the board, so a
+ * promoted pawn counts as what it became.
+ */
+export function materialLead(fen: string): number {
+  let lead = 0
+  for (const ch of fen.split(' ')[0] ?? '') {
+    const lower = ch.toLowerCase()
+    if (!isCapturedPieceType(lower)) continue
+    lead += ch === lower ? -PIECE_VALUES[lower] : PIECE_VALUES[lower]
+  }
+  return lead
+}

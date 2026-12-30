@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { Chess } from 'chess.js'
+import { Chess, DEFAULT_POSITION } from 'chess.js'
 import { describe, it, expect } from 'vitest'
-import { getCapturedPiecesSummary } from './captured-pieces'
+import { getCapturedPiecesSummary, materialLead } from './captured-pieces'
 
 function played(moves: string[], start?: string): { fen: string; pgn: string } {
   const chess = new Chess(start)
@@ -75,5 +75,28 @@ describe('getCapturedPiecesSummary', () => {
       { type: 'r', count: 2 },
       { type: 'q', count: 1 },
     ])
+  })
+})
+
+describe('materialLead', () => {
+  it('is even at the start', () => {
+    expect(materialLead(DEFAULT_POSITION)).toBe(0)
+  })
+
+  it('counts each piece at its value, for the side ahead', () => {
+    // White is missing a knight, black a queen and a pawn.
+    expect(
+      materialLead('r1bqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1')
+    ).toBe(0)
+    expect(
+      materialLead('rnb1kbnr/ppp1pppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1')
+    ).toBe(7)
+    expect(
+      materialLead('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w KQkq - 0 1')
+    ).toBe(-9)
+  })
+
+  it('counts a promoted pawn as what it became', () => {
+    expect(materialLead('Q3k3/8/8/8/8/8/8/4K3 w - - 0 1')).toBe(9)
   })
 })

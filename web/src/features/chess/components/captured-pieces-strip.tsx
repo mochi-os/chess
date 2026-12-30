@@ -69,6 +69,10 @@ function CapturedPieceStack({
   )
 }
 
+/**
+ * The pieces one side has taken, in a row for the player bar beside the board.
+ * Nothing at all while there are none: an empty marker told the player nothing.
+ */
 export function CapturedPiecesStrip({
   capturedByColor,
   pieces,
@@ -77,39 +81,27 @@ export function CapturedPiecesStrip({
   const capturedPieceColor = capturedByColor === 'w' ? 'b' : 'w'
   const colorName = useColorName(capturedByColor)
   const getPieceLabel = usePieceLabel()
-  const ariaLabel =
-    pieces.length === 0
-      ? t`${colorName} has not captured any pieces`
-      : t`${colorName} captured ${pieces
-          .map(({ type, count }) => getPieceLabel(type, count))
-          .join(', ')}`
+
+  if (pieces.length === 0) return null
+
+  const ariaLabel = t`${colorName} captured ${pieces
+    .map(({ type, count }) => getPieceLabel(type, count))
+    .join(', ')}`
 
   return (
-    <div
+    <span
       aria-label={ariaLabel}
-      className='border-border/60 from-background/95 to-muted/45 hover:border-border/90 flex min-h-11 w-full flex-col items-center justify-center rounded-2xl border bg-gradient-to-b px-1.5 py-1.5 shadow-sm transition-colors duration-200'
+      className='flex items-center gap-1'
       role='group'
     >
-      <div className='flex w-full [scrollbar-width:none] items-center justify-center gap-1 overflow-x-auto sm:flex-col sm:overflow-visible [&::-webkit-scrollbar]:hidden'>
-        {pieces.length === 0 ? (
-          <span className='text-muted-foreground/70 text-[9px] leading-none font-medium'>
-            --
-          </span>
-        ) : (
-          pieces.map(({ type, count }) => (
-            <div
-              key={type}
-              className='flex w-auto items-center justify-center sm:w-full'
-            >
-              <CapturedPieceStack
-                capturedPieceColor={capturedPieceColor}
-                pieceType={type}
-                count={count}
-              />
-            </div>
-          ))
-        )}
-      </div>
-    </div>
+      {pieces.map(({ type, count }) => (
+        <CapturedPieceStack
+          key={type}
+          capturedPieceColor={capturedPieceColor}
+          pieceType={type}
+          count={count}
+        />
+      ))}
+    </span>
   )
 }
