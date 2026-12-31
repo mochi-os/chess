@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { createAppClient } from '@mochi/web'
+import { createAppClient, type GameResultRow } from '@mochi/web'
 import endpoints from './endpoints'
 import type {
   Game,
@@ -36,6 +36,12 @@ export const gamesApi = {
     client
       .get<{ data: Game[] } | Game[]>(endpoints.game.list)
       .then((res) => ({ games: unwrapData<Game[]>(res) })),
+
+  // Every finished game, those since deleted included.
+  results: (): Promise<GameResultRow[]> =>
+    client
+      .get<{ data: GameResultRow[] }>(endpoints.game.results)
+      .then((res) => res.data),
 
   detail: (gameId: string) =>
     client

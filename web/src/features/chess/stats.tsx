@@ -5,45 +5,28 @@
 import { useMemo } from 'react'
 import { useSearch } from '@tanstack/react-router'
 import { useLingui } from '@lingui/react/macro'
-import { GameStatsPage, summariseGames, useAuthStore } from '@mochi/web'
-import type { Game } from '@/api/games'
-import { useGamesQuery } from '@/hooks/useGames'
+import { GameStatsPage, summariseResults, useAuthStore } from '@mochi/web'
+import { useGameResultsQuery } from '@/hooks/useGames'
 
 export function ChessStats() {
   const { t } = useLingui()
-  const gamesQuery = useGamesQuery()
+  const resultsQuery = useGameResultsQuery()
   const { identity: me } = useAuthStore()
   const { opponent } = useSearch({ from: '/_authenticated/stats' })
 
-  const stats = useMemo(() => {
-    const games: Game[] = gamesQuery.data?.games ?? []
-    return summariseGames(
-      games.map((game) => {
-        const mine = game.identity === me
-        return {
-          id: game.id,
-          status: game.status,
-          winner: game.winner,
-          updated: game.updated,
-          opponents: [
-            mine
-              ? { id: game.opponent, name: game.opponent_name }
-              : { id: game.identity, name: game.identity_name },
-          ],
-        }
-      }),
-      me ?? ''
-    )
-  }, [gamesQuery.data?.games, me])
+  const stats = useMemo(
+    () => summariseResults(resultsQuery.data ?? [], me ?? ''),
+    [resultsQuery.data, me]
+  )
 
   return (
     <GameStatsPage
       title={t`Statistics`}
       stats={stats}
       opponentId={opponent}
-      isLoading={gamesQuery.isLoading || !me}
-      error={gamesQuery.error}
-      onRetry={gamesQuery.refetch}
+      isLoading={resultsQuery.isLoading || !me}
+      error={resultsQuery.error}
+      onRetry={resultsQuery.refetch}
       labels={{
         played: t({ message: 'Played', context: 'game' }),
         won: t({ message: 'Won', context: 'game' }),
