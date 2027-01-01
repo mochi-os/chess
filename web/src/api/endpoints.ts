@@ -7,6 +7,7 @@ import { path } from '@mochi/web'
 const endpoints = {
   game: {
     list: '/-/list',
+    results: '/-/results',
     new: '/-/new',
     create: '/-/create',
     detail: (gameId: string) => path`/${gameId}/-/view`,
